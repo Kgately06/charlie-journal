@@ -1132,6 +1132,7 @@ function loadEntryIntoForm() {
   els.lookingForwardTo.value = entry.morning.lookingForwardTo || "";
   els.needToDoToday.value = entry.morning.needToDoToday || "";
   els.craftDescription.value = entry.morning.craftDescription || "";
+  mealJournal.load(entry.morning);
   currentCraftImageDataUrl = entry.morning.craftImageDataUrl || "";
   const showNovemberPhoto = toISODate(selectedDate) === "2026-11-19" && !entry.morning.pictureOfDayRemoved;
   currentPictureOfDayDataUrl = entry.morning.pictureOfDayDataUrl || (showNovemberPhoto ? els.pictureOfDayPreview.dataset.novemberPhoto : "") || "";
@@ -1209,6 +1210,7 @@ function saveMorning() {
   entry.morning.lookingForwardTo = els.lookingForwardTo.value;
   entry.morning.needToDoToday = els.needToDoToday.value;
   entry.morning.craftDescription = els.craftDescription.value;
+  mealJournal.writeTo(entry.morning);
   entry.morning.craftImageDataUrl = currentCraftImageDataUrl || "";
   entry.morning.pictureOfDayDataUrl = currentPictureOfDayDataUrl || "";
   entry.updatedAt = Date.now();
@@ -1662,6 +1664,15 @@ function init() {
   selectedDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
   scratchTickets.morning = createScratchTicket(document.getElementById("morningScratch"), els.affirmationText, els.revealAffirmationBtn, "affirmation", MORNING_AFFIRMATIONS);
   scratchTickets.night = createScratchTicket(document.getElementById("nightScratch"), els.nightAffirmationText, els.revealNightAffirmationBtn, "nightAffirmation", NIGHT_AFFIRMATIONS);
+  mealJournal.init({
+    getDate: () => toISODate(selectedDate),
+    loadEntries: loadAllEntries,
+    getEntry,
+    saveEntries: saveAllEntries,
+    refresh: renderSelectedDateHeader,
+    photoUrl: journalPhotoUrl,
+    resize: () => requestAnimationFrame(syncFlipMinHeight),
+  });
   wireEvents();
   showWeatherCard(true);
   getWeatherAndShow();

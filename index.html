@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="styles.css" />
     <script src="moon-phases.js" defer></script>
     <script src="calendar-sharing.js" defer></script>
+    <script src="meal-journal.js" defer></script>
     <script src="script.js" defer></script>
   <style>
 .book > .calendarWithArt, .calendarWithArt + .pageCard { grid-column: 1 / -1; }
@@ -620,6 +621,24 @@ body:is([data-theme="fairy-light-forest"], [data-theme="jewel-pink-forest"], [da
                       <p>We’ll measure, mix, and create together, one step at a time. Our first cooking adventure is on the way!</p>
                       <p class="cookingGrownups"><strong>For grown-ups:</strong> Cook together and take the lead with sharp tools, heat, and any steps your little chef needs help with.</p>
                     </div>
+                  </div>
+                  <label class="field mealDesc">
+                    <span class="labelText">What was your favorite part of this meal?</span>
+                    <textarea id="mealDescription" rows="5" placeholder="My favorite part was…"></textarea>
+                  </label>
+                  <div class="mealSubmission">
+                    <label class="fileLabel">
+                      <span class="fileLabelText">Add a photo of my meal (optional)</span>
+                      <input id="mealImageInput" class="fileInput" type="file" accept="image/*" />
+                    </label>
+                    <div id="mealPhotoFrame" class="craftFrame mealPhotoFrame" hidden>
+                      <img id="mealImagePreview" class="craftImage" alt="My meal photo" />
+                    </div>
+                    <div class="mealButtons">
+                      <button id="saveMealBtn" class="primaryBtn" type="button">Save my meal</button>
+                      <button id="removeMealImageBtn" class="secondaryBtn" type="button" hidden>Remove picture</button>
+                    </div>
+                    <span id="mealStatus" role="status"></span>
                   </div>
                 </section>
 

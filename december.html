@@ -2500,6 +2500,12 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   .cookingPanel .cookingActivity { grid-template-columns: minmax(0, 1fr); }
   .cookingPreview { min-height: 10rem; }
 }
+.mealDesc { margin-block-start: 1rem; }
+.mealSubmission { display: grid; gap: .6rem; min-width: 0; }
+.mealButtons { display: flex; flex-wrap: wrap; gap: .5rem; }
+.mealPhotoFrame[hidden], .mealButtons button[hidden], #mealStatus:empty { display: none; }
+.mealPhotoFrame { width: 100%; max-width: 22rem; }
+#mealStatus { font-size: 1rem; line-height: 1.5; }
 </style>
   </head>
   <body>
@@ -2939,6 +2945,24 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                       <p>We’ll measure, mix, and create together, one step at a time. Our first cooking adventure is on the way!</p>
                       <p class="cookingGrownups"><strong>For grown-ups:</strong> Cook together and take the lead with sharp tools, heat, and any steps your little chef needs help with.</p>
                     </div>
+                  </div>
+                  <label class="field mealDesc">
+                    <span class="labelText">What was your favorite part of this meal?</span>
+                    <textarea id="mealDescription" rows="5" placeholder="My favorite part was…"></textarea>
+                  </label>
+                  <div class="mealSubmission">
+                    <label class="fileLabel">
+                      <span class="fileLabelText">Add a photo of my meal (optional)</span>
+                      <input id="mealImageInput" class="fileInput" type="file" accept="image/*" />
+                    </label>
+                    <div id="mealPhotoFrame" class="craftFrame mealPhotoFrame" hidden>
+                      <img id="mealImagePreview" class="craftImage" alt="My meal photo" />
+                    </div>
+                    <div class="mealButtons">
+                      <button id="saveMealBtn" class="primaryBtn" type="button">Save my meal</button>
+                      <button id="removeMealImageBtn" class="secondaryBtn" type="button" hidden>Remove picture</button>
+                    </div>
+                    <span id="mealStatus" role="status"></span>
                   </div>
                 </section>
 
@@ -3426,6 +3450,7 @@ async function changeCalendarItem(original, next) {
 }
 document.addEventListener("DOMContentLoaded", initCalendarSharing);
 </script>
+<script src="meal-journal.js"></script>
 <script>const STORAGE_KEY = "cj.entries.v1";
 const THEME_STORAGE_KEY = "cj.theme.v1";
 const SOUND_STORAGE_KEY = "cj.sound.v1";
@@ -5527,6 +5552,7 @@ function loadEntryIntoForm() {
   els.lookingForwardTo.value = entry.morning.lookingForwardTo || "";
   els.needToDoToday.value = entry.morning.needToDoToday || "";
   els.craftDescription.value = entry.morning.craftDescription || "";
+  mealJournal.load(entry.morning);
   els.craftStatus.textContent = "";
   currentCraftImageDataUrl = entry.morning.craftImageDataUrl || "";
   const showNovemberPhoto = toISODate(selectedDate) === "2026-11-19" && !entry.morning.pictureOfDayRemoved;
@@ -5629,6 +5655,7 @@ function saveMorning() {
   entry.morning.lookingForwardTo = els.lookingForwardTo.value;
   entry.morning.needToDoToday = els.needToDoToday.value;
   entry.morning.craftDescription = els.craftDescription.value;
+  mealJournal.writeTo(entry.morning);
   entry.morning.craftImageDataUrl = currentCraftImageDataUrl || "";
   entry.morning.pictureOfDayDataUrl = currentPictureOfDayDataUrl || "";
   entry.updatedAt = Date.now();
@@ -6125,6 +6152,15 @@ function init() {
   }
   scratchTickets.morning = createScratchTicket(document.getElementById("morningScratch"), els.affirmationText, els.revealAffirmationBtn, "affirmation", MORNING_AFFIRMATIONS);
   scratchTickets.night = createScratchTicket(document.getElementById("nightScratch"), els.nightAffirmationText, els.revealNightAffirmationBtn, "nightAffirmation", NIGHT_AFFIRMATIONS);
+  mealJournal.init({
+    getDate: () => toISODate(selectedDate),
+    loadEntries: loadAllEntries,
+    getEntry,
+    saveEntries: saveAllEntries,
+    refresh: renderSelectedDateHeader,
+    photoUrl: journalPhotoUrl,
+    resize: () => requestAnimationFrame(syncFlipMinHeight),
+  });
   wireEvents();
   showWeatherCard(true);
   getWeatherAndShow();

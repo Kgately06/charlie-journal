@@ -1587,3 +1587,10 @@ body[data-theme="sparkle"] .pageCard {
   .cookingPanel .cookingActivity { grid-template-columns: minmax(0, 1fr); }
   .cookingPreview { min-height: 10rem; }
 }
+
+.mealDesc { margin-block-start: 1rem; }
+.mealSubmission { display: grid; gap: .6rem; min-width: 0; }
+.mealButtons { display: flex; flex-wrap: wrap; gap: .5rem; }
+.mealPhotoFrame[hidden], .mealButtons button[hidden], #mealStatus:empty { display: none; }
+.mealPhotoFrame { width: 100%; max-width: 22rem; }
+#mealStatus { font-size: 1rem; line-height: 1.5; }
