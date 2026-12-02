@@ -2561,6 +2561,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         </div>
 
         <div class="journalControls">
+          <button class="soundBtn" id="soundToggleBtn" type="button" aria-label="Page-flip and reward sounds" aria-pressed="true">🔊 Effects On</button>
           <button class="soundBtn" type="button" aria-controls="musicPanel" aria-expanded="false" id="musicToggle"><span aria-hidden="true" style="color:#ffd05a">♫</span> Music</button>
         </div>
 
@@ -2581,15 +2582,20 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
           <a id="watchSong" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
         </section>
-        <div id="weatherCard" data-weather-preview class="weatherCard" role="region" aria-label="Weather and what to wear">
+        <div id="weatherCard" class="weatherCard" role="region" aria-label="Weather and what to wear">
           <div class="weatherLayout">
           <div class="weatherCardInner">
-            <p id="weatherLocation" class="weatherLocation">Weather preview</p>
-            <p id="weatherTemp" class="weatherTemp">28°F</p>
-            <p id="weatherCondition" class="weatherCondition">❄ Light snow</p>
+            <p id="weatherLocation" class="weatherLocation">Loading current weather…</p>
+            <p id="weatherTemp" class="weatherTemp">—</p>
+            <p id="weatherCondition" class="weatherCondition">—</p>
             <h3 class="weatherWearTitle">What to wear</h3>
-            <p id="weatherWear" class="weatherWear">Bundle up in a winter coat, hat, and mittens.</p>
+            <p id="weatherWear" class="weatherWear">Checking what to wear…</p>
             <p id="weatherError" class="weatherError" hidden></p>
+            <p class="weatherTimingNote">Current weather for today.</p>
+            <div class="weatherActions" style="display:flex;flex-wrap:wrap;gap:.5rem">
+              <button id="weatherRefresh" class="secondaryBtn" type="button">Refresh weather</button>
+              <button id="weatherLocationBtn" class="secondaryBtn" type="button">Use my location</button>
+            </div>
           </div>
           <svg class="weatherJudy" viewBox="35 51 200 230" role="img" aria-label="Judy">
             <image href="data:image/webp;base64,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" width="261" height="300" />
@@ -3446,6 +3452,8 @@ document.addEventListener("DOMContentLoaded", initCalendarSharing);
 <script src="journal-photo-storage.js"></script>
 <script src="meal-journal.js"></script>
 <script src="journal-drafts.js"></script>
+<script src="journal-navigation.js"></script>
+<script src="cursor-touch.js"></script>
 <script>const STORAGE_KEY = "cj.entries.v1";
 const THEME_STORAGE_KEY = "cj.theme.v1";
 const SOUND_STORAGE_KEY = "cj.sound.v1";
@@ -4925,6 +4933,7 @@ function updateMoonPhaseUI() {
 const WEATHER_MA_FALLBACK = { lat: 42.36, lon: -71.06 };
 let weatherLoaded = false;
 let weatherLoading = false;
+let weatherPosition = null;
 
 function getWhatToWear(tempF, weatherCode) {
   const code = Number(weatherCode);
@@ -5086,23 +5095,26 @@ function fetchWeather(lat, lon, locationLabel) {
     });
 }
 
-function getWeatherAndShow() {
-  if (els.weatherCard.hasAttribute("data-weather-preview")) return;
-  if (weatherLoaded || weatherLoading) return;
-  if (!navigator.geolocation) {
-    fetchWeather(WEATHER_MA_FALLBACK.lat, WEATHER_MA_FALLBACK.lon, "Massachusetts");
+function getWeatherAndShow(useLocation = false, refresh = false) {
+  if (weatherLoading) return;
+  if (refresh) weatherLoaded = false;
+  if (weatherLoaded && !useLocation) return;
+  if (useLocation && navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+      pos => {
+        weatherPosition = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+        fetchWeather(weatherPosition.lat, weatherPosition.lon, "Near you");
+      },
+      () => {
+        weatherPosition = null;
+        fetchWeather(WEATHER_MA_FALLBACK.lat, WEATHER_MA_FALLBACK.lon, "Massachusetts");
+      },
+      { timeout: 8000, maximumAge: 300000 }
+    );
     return;
   }
-  navigator.geolocation.getCurrentPosition(
-    (pos) => {
-      const { latitude, longitude } = pos.coords;
-      fetchWeather(latitude, longitude, "Near you");
-    },
-    () => {
-      fetchWeather(WEATHER_MA_FALLBACK.lat, WEATHER_MA_FALLBACK.lon, "Massachusetts");
-    },
-    { timeout: 8000, maximumAge: 300000 }
-  );
+  const position = weatherPosition || WEATHER_MA_FALLBACK;
+  fetchWeather(position.lat, position.lon, weatherPosition ? "Near you" : "Massachusetts");
 }
 
 function toggleWeatherCard() {
@@ -5148,7 +5160,8 @@ function setSoundEnabled(on) {
   soundOn = !!on;
   if (els.soundToggleBtn) {
     els.soundToggleBtn.classList.toggle("isOff", !soundOn);
-    els.soundToggleBtn.textContent = soundOn ? "🔊 Sound On" : "🔈 Sound Off";
+    els.soundToggleBtn.textContent = soundOn ? "🔊 Effects On" : "🔈 Effects Off";
+    els.soundToggleBtn.setAttribute("aria-pressed", String(soundOn));
   }
   try {
     localStorage.setItem(SOUND_STORAGE_KEY, soundOn ? "on" : "off");
@@ -5227,6 +5240,10 @@ function setActiveTab(tab) {
 
 function selectDate(d) {
   if (!journalDrafts.flush()) return false;
+  if (d.getMonth() !== 11) {
+    journalNavigation.openEdition("index.html", "date", d);
+    return true;
+  }
   selectedDate = new Date(d.getFullYear(), d.getMonth(), d.getDate());
   viewYear = selectedDate.getFullYear();
   viewMonthIndex = selectedDate.getMonth();
@@ -6074,15 +6091,12 @@ function removePictureOfDay() {
 }
 
 function shiftMonth(delta) {
-  if (!journalDrafts.flush()) return;
-  const d = new Date(viewYear, viewMonthIndex + delta, 1);
-  viewYear = d.getFullYear();
-  viewMonthIndex = d.getMonth();
-  renderCalendar();
-  renderSelectedDateHeader();
+  return selectDate(journalNavigation.shiftedDate(selectedDate, viewYear, viewMonthIndex, delta));
 }
 
 function wireEvents() {
+  document.getElementById("weatherRefresh").addEventListener("click", () => getWeatherAndShow(false, true));
+  document.getElementById("weatherLocationBtn").addEventListener("click", () => getWeatherAndShow(true, true));
   if (els.prevMonthBtn) els.prevMonthBtn.addEventListener("click", (e) => { e.preventDefault(); shiftMonth(-1); });
   if (els.nextMonthBtn) els.nextMonthBtn.addEventListener("click", (e) => { e.preventDefault(); shiftMonth(1); });
   if (els.todayBtn) els.todayBtn.addEventListener("click", (e) => {
@@ -6161,13 +6175,15 @@ function wireEvents() {
 
 async function init() {
   const photoMigrationFailed = await journalPhotoStorage.migrate(STORAGE_KEY);
-  const holidayDate = new URLSearchParams(window.location.search).get("holiday") || "2026-12-25";
-  const opensForest = /^\d{4}-12-(0[1-9]|[12]\d|3[01])$/.test(holidayDate);
-  const initial = opensForest ? fromISODate(holidayDate) : new Date();
+  const initial = journalNavigation.initialDate("holiday");
+  if (initial.getMonth() !== 11) {
+    journalNavigation.openEdition("index.html", "date", initial, true);
+    return;
+  }
   viewYear = initial.getFullYear();
   viewMonthIndex = initial.getMonth();
   selectedDate = new Date(initial.getFullYear(), initial.getMonth(), initial.getDate());
-  if (opensForest) {
+  {
     const requestedTheme = new URLSearchParams(window.location.search).get("theme");
     if (decemberThemes.has(requestedTheme)) themeSelections.set(themeStorageKey(), requestedTheme);
   }

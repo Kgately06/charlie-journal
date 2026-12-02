@@ -618,7 +618,8 @@ function setSoundEnabled(on) {
   soundOn = !!on;
   if (els.soundToggleBtn) {
     els.soundToggleBtn.classList.toggle("isOff", !soundOn);
-    els.soundToggleBtn.textContent = soundOn ? "🔊 Sound On" : "🔈 Sound Off";
+    els.soundToggleBtn.textContent = soundOn ? "🔊 Effects On" : "🔈 Effects Off";
+    els.soundToggleBtn.setAttribute("aria-pressed", String(soundOn));
   }
   try {
     localStorage.setItem(SOUND_STORAGE_KEY, soundOn ? "on" : "off");
@@ -777,8 +778,8 @@ function showCursorTrail(e) {
     }, 250);
   }
 }
-document.addEventListener("pointermove", showCursorTrail);
-document.addEventListener("pointerdown", showCursorTrail);
+document.addEventListener("pointermove", event => { if (event.pointerType !== "touch") showCursorTrail(event); });
+document.addEventListener("pointerdown", event => { if (event.pointerType !== "touch") showCursorTrail(event); });
 
 function syncFlipMinHeight() {
   const frontH = els.morningPage.scrollHeight;
@@ -809,10 +810,7 @@ function setActiveTab(tab) {
 function openDecemberJournal(date, replaceHistory = false) {
   if (date.getMonth() !== 11) return false;
   if (!journalDrafts.flush()) return true;
-  const url = new URL("december.html", window.location.href);
-  url.searchParams.set("holiday", toISODate(date));
-  if (replaceHistory) window.location.replace(url.href);
-  else window.location.assign(url.href);
+  journalNavigation.openEdition("december.html", "holiday", date, replaceHistory);
   return true;
 }
 
@@ -1615,13 +1613,7 @@ function removePictureOfDay() {
 }
 
 function shiftMonth(delta) {
-  if (!journalDrafts.flush()) return;
-  const d = new Date(viewYear, viewMonthIndex + delta, 1);
-  if (openDecemberJournal(d)) return;
-  viewYear = d.getFullYear();
-  viewMonthIndex = d.getMonth();
-  renderCalendar();
-  renderSelectedDateHeader();
+  return selectDate(journalNavigation.shiftedDate(selectedDate, viewYear, viewMonthIndex, delta));
 }
 
 function wireEvents() {
@@ -1694,7 +1686,7 @@ function wireEvents() {
 
 async function init() {
   const photoMigrationFailed = await journalPhotoStorage.migrate(STORAGE_KEY);
-  const today = new Date();
+  const today = journalNavigation.initialDate("date");
   if (openDecemberJournal(today, true)) return;
   viewYear = today.getFullYear();
   viewMonthIndex = today.getMonth();

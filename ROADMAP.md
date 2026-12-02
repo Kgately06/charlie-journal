@@ -1,244 +1,38 @@
-# 🌟 Charlie’s Daily Reflection App  
-*A kid-friendly digital journal with rewards, creativity, and book-style pages*
+# Dream Believer
 
----
+A creative daily journal with morning and night reflections, crafts, cooking, and a December edition.
 
-## 🎯 Project Vision (MVP)
+## Implemented
 
-Create a simple web app that:
+- A real monthly calendar with a separate journal entry for each date.
+- Morning and night pages, reading prompts, page flips, and completion stars.
+- Automatic writing saves, including a save before date changes and page exits. Failed saves keep the current entry open.
+- Daily, craft, and meal photos stored in IndexedDB, separately from journal text. Existing inline photos migrate after their storage transaction succeeds.
+- Weekly crafts with directions, examples, a YouTube channel link, reflection, and photo upload.
+- Cooking with Charlize, including a YouTube channel link, meal reflection, and photo upload. The HelloFresh presentation is a collaboration concept; no sponsorship is confirmed.
+- Scratch-off morning and bedtime affirmations, with December theme and date variations.
+- Regular and December themes, plus chosen-cursor artwork on finger taps.
+- Separate controls for the music player and page-flip/reward sound effects.
+- Live December weather, a refresh button, and an optional Use my location button. Massachusetts is the default location. Weather describes today, including when another journal date is selected.
+- Date-preserving navigation between the regular and December editions. Direct visits use today's date unless a valid date is supplied.
+- Calendar events and reminders, including optional times and important flags.
+- Shared calendars through Netlify, with revision checks for conflicting changes.
+- Look back at saved happy memories and their daily photos.
 
-- Looks like a **page in a book or binder**
-- Has a **Morning Page**
-- Has a **Night Page** (flip to it)
-- Includes:
-  - Daily goals
-  - Gratitude prompts
-  - Craft of the Week
-  - Scratch-off affirmation
-  - Star reward system
-- Feels fun and rewarding (like a cozy game)
+## Storage and sharing
 
----
+Journal writing and photos stay in the current browser on the current device. Calendar sharing synchronizes events and reminders; it does not synchronize journal writing or photos. Clearing browser site data can remove locally stored entries and photos.
 
-# 🧱 PHASE 1: Core MVP Features
+## Device verification still needed
 
-## 1️⃣ Calendar (Top Left)
+- Confirm photo uploading on the phones that previously had trouble. Automated storage tests and browser migration checks pass, but the original device-specific cause has not been established.
+- Confirm cursor artwork on physical iPhone and Android touchscreens. The tap handler ignores scrolling and does not intercept controls.
 
-**Goal:** Let users click a date and open that day's journal.
+## Future work
 
-### MVP Version:
-- Static monthly calendar
-- Clicking a date loads that day's page
+- Let each person replace the artwork beside the calendar and share their selected pictures across devices.
+- Consider an optional backup/export and account-based journal/photo synchronization.
+- Explore badges, stickers, and additional rewards beyond daily stars.
+- Develop cooking videos and seek an approved affiliate partnership before adding any purchase or discount offers.
 
-### Future Version:
-- Auto-generated real calendar
-- Save entries per date
-
----
-
-## 2️⃣ Daily Page Structure (Book Style)
-
-Each day has TWO views:
-
-- 📖 Morning Page (Front)
-- 🌙 Night Page (Back — flip effect)
-
----
-
-# 🌅 MORNING PAGE
-
-## ☀️ Morning Goals
-- What are my goals today?
-- What am I looking forward to?
-- What do I need to do today?
-
-### Tech Needed:
-- Text input fields
-- Save button
-- LocalStorage for saving data
-
----
-
-## 🎨 Craft of the Week
-- Display Charlie’s drawing
-- Short description underneath
-
-### MVP:
-- Static image placeholder
-- Editable description text
-
----
-
-## ✨ Scratch-Off Affirmation
-
-### Example Affirmations:
-- I am enough
-- I am creative
-- I am strong
-- I love my life
-- I can do hard things
-
-### MVP Version:
-- Button: “Reveal Today’s Affirmation”
-- On click → display random affirmation
-
-### Future Version:
-- Canvas scratch-off animation
-
----
-
-## ⭐ Daily Star Reward System
-
-User earns ⭐ when:
-- Morning reflection is completed
-- Night reflection is completed
-
-### Display:
-⭐ Stars This Week: 0
-
-### MVP Logic:
-- If both forms are completed → add 1 star
-- Store star count in LocalStorage
-
----
-
-# 🌙 NIGHT PAGE
-
-Button on Morning Page:
-→ “Flip to Night Reflection”
-
----
-
-## 🌜 Night Reflection Questions
-
-- What am I grateful for today?
-- What made me happy today?
-- What could I do better tomorrow?
-- What would have made today better?
-
-### Tech Needed:
-- Text areas
-- Save button
-- Completion check
-
----
-
-# 📖 Page Flip Effect
-
-### MVP:
-- Toggle visibility between Morning and Night sections
-
-### Advanced:
-- CSS flip animation
-
----
-
-# 🖌️ PHASE 2: Personalization
-
-## 🎨 Theme Picker
-- Page color selection
-- Background pattern (lined paper, craft paper)
-
-## 🧑 Avatar
-- Choose an icon
-- Upload a drawing
-
----
-
-# 🎁 PHASE 3: Expanded Rewards
-
-Inspired by cozy reward systems:
-
-- ⭐ 7 Stars = Badge Unlock
-- 🌈 30 Stars = Special background
-- 🎨 Sticker unlock
-- Surprise affirmation
-
----
-
-# 💻 Suggested Tech Stack
-
-### Beginner Friendly:
-- HTML
-- CSS
-- JavaScript
-- LocalStorage
-
-### Future Upgrade:
-- React
-- Firebase (accounts & cloud storage)
-
----
-
-# 🛠️ Development Roadmap
-
-## Step 1
-Build HTML structure:
-- Header
-- Calendar section
-- Morning section
-- Night section (hidden)
-
-## Step 2
-Style it like a book:
-- Paper background
-- Rounded edges
-- Binder margin
-- Soft colors
-
-## Step 3
-Add toggle button for page flip
-
-## Step 4
-Add affirmation randomizer
-
-## Step 5
-Add star counter variable
-
-## Step 6
-Connect completion check to star logic
-
----
-
-# 🧠 Teaching Plan
-
-## Lesson 1: HTML
-Structure the page.
-
-## Lesson 2: CSS
-Make it look like a book.
-
-## Lesson 3: JavaScript
-Make buttons interactive.
-
-## Lesson 4: Variables
-Count stars.
-
-## Lesson 5: LocalStorage
-Save journal entries.
-
----
-
-# ❤️ Core Philosophy
-
-This app teaches:
-
-- Reflection
-- Emotional awareness
-- Gratitude
-- Creative thinking
-- Consistency
-- Self-worth
-
-And it teaches the creator:
-
-- Coding
-- Product design
-- MVP thinking
-- Iteration
-- Ownership
-
-
-## Backlog
-
-- Let each person tap the heart or another picture beside the calendar to replace it. Share their selected pictures across devices.
+The older touchscreen pull request remains open. Its tap-artwork idea has been adapted into the shared cursor handler used by both current editions.
