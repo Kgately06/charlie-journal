@@ -83,5 +83,20 @@ const dailyAffirmations = (() => {
     }
   }
   function scratch(date, field) { return messages(date, field === 'nightAffirmation' ? 'night' : 'morning')[1]; }
-  return { render, scratch, messages };
+  function resolve(date, field, saved) {
+    const pool = field === 'nightAffirmation' ? night : morning;
+    const margins = messages(date, field === 'nightAffirmation' ? 'night' : 'morning');
+    return pool.includes(saved) && saved !== margins[0] && saved !== margins[2] ? saved : scratch(date, field);
+  }
+  function another(date, field, current) {
+    const pool = field === 'nightAffirmation' ? night : morning;
+    const words = messages(date, field === 'nightAffirmation' ? 'night' : 'morning');
+    let index = pool.indexOf(current);
+    for (let step = 1; step <= pool.length; step++) {
+      const candidate = pool[(Math.max(index, 0) + step) % pool.length];
+      if (candidate !== current && candidate !== words[0] && candidate !== words[2]) return candidate;
+    }
+    return scratch(date, field);
+  }
+  return { render, scratch, messages, resolve, another };
 })();

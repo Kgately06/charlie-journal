@@ -1349,9 +1349,7 @@ function createScratchTicket(canvas, text, button, field, choices) {
   }
 
   function pick() {
-    const available = choices.filter(choice => choice !== message);
-    const pool = available.length ? available : choices;
-    return pool[Math.floor(Math.random() * pool.length)];
+    return dailyAffirmations.another(selectedDate, field, message);
   }
 
   function eraseStroke(points) {
@@ -1501,7 +1499,7 @@ function createScratchTicket(canvas, text, button, field, choices) {
       stopTyping();
       activePointer = null;
       strokes = [];
-      message = saved || dailyAffirmations.scratch(selectedDate, field);
+      message = dailyAffirmations.resolve(selectedDate, field, saved);
       revealed = Boolean(saved);
       canvas.hidden = revealed || !ctx;
       text.textContent = `“${message}”`;
