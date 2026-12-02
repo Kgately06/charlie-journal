@@ -36,3 +36,7 @@ Journal writing and photos stay in the current browser on the current device. Ca
 - Develop cooking videos and seek an approved affiliate partnership before adding any purchase or discount offers.
 
 The older touchscreen pull request remains open. Its tap-artwork idea has been adapted into the shared cursor handler used by both current editions.
+
+## Security and release readiness
+
+Baseline security response headers and calendar request validation are implemented. The site is still public and does not yet have parent accounts or invitation checks. See README.md for the current access model and remaining release requirements. A privacy policy, parent-consent design, data deletion/backup process, third-party content review and store-owned mobile builds remain unfinished.
