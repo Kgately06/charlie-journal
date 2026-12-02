@@ -25,5 +25,13 @@ const journalNavigation = (() => {
     else window.location.assign(url.href);
   }
 
-  return { initialDate, shiftedDate, openEdition };
+  function showPageTop(tab) {
+    // Wait for the page flip's layout update, then leave focus on the visible tab.
+    requestAnimationFrame(() => {
+      tab.focus({ preventScroll: true });
+      tab.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+  }
+
+  return { initialDate, shiftedDate, openEdition, showPageTop };
 })();

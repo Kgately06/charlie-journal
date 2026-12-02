@@ -2524,6 +2524,27 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #journalTopControls button[aria-pressed="true"]:is(#morningQuick, #nightQuick) { outline:2px solid currentColor; outline-offset:1px; }
 </style>
 <link rel="stylesheet" href="daily-affirmations.css">
+<style>
+@media (max-width: 720px) {
+  .header .themeRow .themeButtons {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 6px;
+  }
+  .header .themeRow .themeButtons .themeBtn {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    margin: 0;
+    padding: 7px 8px;
+    font-size: .85rem;
+    line-height: 1.25;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+</style>
 </head>
   <body>
     <div id="moonThemeScene" class="moonThemeScene" aria-hidden="true">
@@ -2578,7 +2599,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
         </div>
 
         <div class="journalControls" id="journalTopControls">
-          <button class="soundBtn" id="soundToggleBtn" type="button" aria-label="Page-flip and reward sounds" aria-pressed="true">🔊 Effects On</button>
+
           <button class="soundBtn" type="button" aria-controls="musicPanel" aria-expanded="false" id="musicToggle"><span aria-hidden="true" style="color:#ffd05a">♫</span> Music</button>
           <button class="soundBtn" id="morningQuick" type="button" aria-controls="morningPage" aria-pressed="true">🌅 Morning</button>
           <button class="soundBtn" id="nightQuick" type="button" aria-controls="nightPage" aria-pressed="false">🌙 Night</button>
@@ -3601,7 +3622,7 @@ let viewMonthIndex;
 let selectedDate;
 let currentCraftImageDataUrl = "";
 let currentPictureOfDayDataUrl = "";
-let soundOn = true;
+let soundOn = false;
 let audioCtx = null;
 let trailType = "star";
 let lastTrailTime = 0;
@@ -4109,7 +4130,7 @@ function syncThemePicker() {
 }
 
 function setSoundEnabled(on) {
-  soundOn = !!on;
+  soundOn = false; // Page-flip and reward effects have been removed.
   if (els.soundToggleBtn) {
     els.soundToggleBtn.classList.toggle("isOff", !soundOn);
     els.soundToggleBtn.textContent = soundOn ? "🔊 Effects On" : "🔈 Effects Off";
@@ -4123,14 +4144,7 @@ function setSoundEnabled(on) {
 }
 
 function initSound() {
-  let enabled = true;
-  try {
-    const stored = localStorage.getItem(SOUND_STORAGE_KEY);
-    if (stored === "off") enabled = false;
-  } catch {
-    // ignore
-  }
-  setSoundEnabled(enabled);
+  setSoundEnabled(false);
 }
 
 function setCursor(type) {
@@ -5063,10 +5077,12 @@ function wireEvents() {
   });
   els.flipToNightBtn.addEventListener("click", () => {
     setActiveTab("night");
+    journalNavigation.showPageTop(els.nightTab);
     playFlipSound();
   });
   els.flipToMorningBtn.addEventListener("click", () => {
     setActiveTab("morning");
+    journalNavigation.showPageTop(els.morningTab);
     playFlipSound();
   });
 

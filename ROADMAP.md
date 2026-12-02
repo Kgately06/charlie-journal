@@ -12,7 +12,7 @@ A creative daily journal with morning and night reflections, crafts, cooking, an
 - Cooking with Charlize, including a YouTube channel link, meal reflection, and photo upload. The HelloFresh presentation is a collaboration concept; no sponsorship is confirmed.
 - Scratch-off morning and bedtime affirmations, with December theme and date variations.
 - Regular and December themes, plus chosen-cursor artwork on finger taps.
-- Separate controls for the music player and page-flip/reward sound effects.
+- A music player with Morning and Night switches beside it. Page-flip and reward sound effects are disabled.
 - Live December weather, a refresh button, and an optional Use my location button. Massachusetts is the default location. Weather describes today, including when another journal date is selected.
 - Date-preserving navigation between the regular and December editions. Direct visits use today's date unless a valid date is supplied.
 - Calendar events and reminders, including optional times and important flags.

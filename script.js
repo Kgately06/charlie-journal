@@ -125,7 +125,7 @@ let viewMonthIndex;
 let selectedDate;
 let currentCraftImageDataUrl = "";
 let currentPictureOfDayDataUrl = "";
-let soundOn = true;
+let soundOn = false;
 let audioCtx = null;
 let trailType = "star";
 let lastTrailTime = 0;
@@ -616,7 +616,7 @@ function syncThemePicker() {
 }
 
 function setSoundEnabled(on) {
-  soundOn = !!on;
+  soundOn = false; // Page-flip and reward effects have been removed.
   if (els.soundToggleBtn) {
     els.soundToggleBtn.classList.toggle("isOff", !soundOn);
     els.soundToggleBtn.textContent = soundOn ? "🔊 Effects On" : "🔈 Effects Off";
@@ -630,14 +630,7 @@ function setSoundEnabled(on) {
 }
 
 function initSound() {
-  let enabled = true;
-  try {
-    const stored = localStorage.getItem(SOUND_STORAGE_KEY);
-    if (stored === "off") enabled = false;
-  } catch {
-    // ignore
-  }
-  setSoundEnabled(enabled);
+  setSoundEnabled(false);
 }
 
 // Tiny SVG cursors for girly options (24x24, encoded for data URI)
@@ -1639,10 +1632,12 @@ function wireEvents() {
   });
   els.flipToNightBtn.addEventListener("click", () => {
     setActiveTab("night");
+    journalNavigation.showPageTop(els.nightTab);
     playFlipSound();
   });
   els.flipToMorningBtn.addEventListener("click", () => {
     setActiveTab("morning");
+    journalNavigation.showPageTop(els.morningTab);
     playFlipSound();
   });
 
