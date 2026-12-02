@@ -3,7 +3,7 @@ const holidayJudyOutfits = {
   assets: {
     'elf-footies': { src: 'assets/judy/elf-footies.webp', alt: 'Judy in green elf footie pajamas and a red bow' },
     'snowflake-footies': { src: 'assets/judy/snowflake-footies.webp', alt: 'Judy in blue snowflake footie pajamas holding a candy cane' },
-    'peppermint-coat': { src: 'assets/judy/peppermint-coat.webp', alt: 'Judy in a pink winter coat, blue pom-pom hat, and boots holding a peppermint lollipop' },
+    'peppermint-coat': { src: 'assets/judy/peppermint-coat-v2.webp', alt: 'Judy in a pink winter coat, blue pom-pom hat, and boots holding a peppermint lollipop' },
     'santa-sweater': { src: 'assets/judy/santa-sweater.webp', alt: 'Judy in a Santa hat and Christmas-tree sweater holding a candy cane' }
   },
   pick(weather, date, night) {
