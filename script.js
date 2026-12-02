@@ -808,6 +808,7 @@ function setActiveTab(tab) {
 // The December edition has its own artwork and reads the same saved entries.
 function openDecemberJournal(date, replaceHistory = false) {
   if (date.getMonth() !== 11) return false;
+  if (!journalDrafts.flush()) return true;
   const url = new URL("december.html", window.location.href);
   url.searchParams.set("holiday", toISODate(date));
   if (replaceHistory) window.location.replace(url.href);
@@ -816,7 +817,8 @@ function openDecemberJournal(date, replaceHistory = false) {
 }
 
 function selectDate(d) {
-  if (openDecemberJournal(d)) return;
+  if (!journalDrafts.flush()) return false;
+  if (openDecemberJournal(d)) return true;
   selectedDate = new Date(d.getFullYear(), d.getMonth(), d.getDate());
   viewYear = selectedDate.getFullYear();
   viewMonthIndex = selectedDate.getMonth();
@@ -824,6 +826,7 @@ function selectDate(d) {
   renderSelectedDateHeader();
   loadEntryIntoForm();
   setSaveStatus("");
+  return true;
 }
 
 function renderSelectedDateHeader() {
@@ -1199,6 +1202,33 @@ function awardStarIfEligible(entries, iso) {
     return true;
   }
   return false;
+}
+
+function saveWritingDraft(changedFields) {
+  const entries = loadAllEntries();
+  const iso = toISODate(selectedDate);
+  const entry = getEntry(entries, iso);
+  const reading = document.getElementById("readingAnswer");
+  if (reading) entry.morning[selectedDate.getDay() === 0 ? "readingTitle" : "readingProgress"] = reading.value;
+  for (const name of ["goalsToday", "lookingForwardTo", "needToDoToday", "craftDescription"]) {
+    entry.morning[name] = els[name].value;
+  }
+  mealJournal.writeTo(entry.morning);
+  for (const name of ["gratefulFor", "madeMeHappy", "betterTomorrow", "madeTodayBetter"]) {
+    entry.night[name] = els[name].value;
+  }
+  if (selectedDate.getDay() === 0) entry.night.weeklyGoal = els.weeklyGoal.value;
+  entry.updatedAt = Date.now();
+  const gotStar = awardStarIfEligible(entries, iso);
+  saveAllEntries(entries);
+  renderSelectedDateHeader();
+  if (changedFields.has("craftDescription") && els.craftStatus) els.craftStatus.textContent = "Craft reflection saved.";
+  if (changedFields.has("mealDescription")) document.getElementById("mealStatus").textContent = "Meal reflection saved.";
+  if (gotStar) {
+    showStarCelebration();
+    playStarSound();
+  }
+  setSaveStatus(gotStar ? "Writing saved. You earned ⭐ for completing both pages!" : "Writing saved.");
 }
 
 function saveMorning() {
@@ -1585,6 +1615,7 @@ function removePictureOfDay() {
 }
 
 function shiftMonth(delta) {
+  if (!journalDrafts.flush()) return;
   const d = new Date(viewYear, viewMonthIndex + delta, 1);
   if (openDecemberJournal(d)) return;
   viewYear = d.getFullYear();
@@ -1599,8 +1630,7 @@ function wireEvents() {
   if (els.todayBtn) els.todayBtn.addEventListener("click", (e) => {
     e.preventDefault();
     const today = new Date();
-    selectDate(today);
-    setSaveStatus("Jumped to today.");
+    if (selectDate(today)) setSaveStatus("Jumped to today.");
   });
 
   els.morningTab.addEventListener("click", () => {
@@ -1681,6 +1711,7 @@ async function init() {
     discardPhoto: ref => journalPhotoStorage.discard(ref, STORAGE_KEY),
     resize: () => requestAnimationFrame(syncFlipMinHeight),
   });
+  journalDrafts.init({ save: saveWritingDraft, status: setSaveStatus });
   wireEvents();
   showWeatherCard(true);
   getWeatherAndShow();
