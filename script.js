@@ -199,7 +199,9 @@ function loadAllEntries() {
 }
 
 function saveAllEntries(entries) {
+  const previous = loadAllEntries();
   localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+  journalPhotoStorage.releaseRemoved(previous, entries, STORAGE_KEY);
 }
 
 function getEntry(entries, iso) {
@@ -1011,9 +1013,9 @@ function initLookBack() {
     quote.textContent = entry.night.madeMeHappy;
     memory.append(heading, quote);
     const photo = entry.morning?.pictureOfDayDataUrl;
-    if (photo && photo.startsWith("data:image/")) {
+    if (photo && (photo.startsWith("data:image/") || journalPhotoStorage.isReference(photo))) {
       const image = document.createElement("img");
-      image.src = photo;
+      journalPhotoStorage.bind(image, photo).catch(() => { image.alt = "This saved photo couldn’t be loaded."; });
       image.alt = "Photo from " + heading.textContent;
       image.style.maxWidth = "min(100%, 240px)";
       memory.append(image);
@@ -1172,7 +1174,7 @@ function loadEntryIntoForm() {
 
 function renderCraftImage(dataUrl) {
   const hasImage = Boolean(dataUrl);
-  els.craftImagePreview.src = hasImage ? dataUrl : "";
+  journalPhotoStorage.bind(els.craftImagePreview, dataUrl).catch(() => setSaveStatus("Couldn’t load the saved craft photo."));
   els.craftImagePreview.style.display = hasImage ? "block" : "none";
   els.craftHint.style.display = hasImage ? "none" : "block";
   els.craftImagePreview.closest(".craftFrame")?.classList.toggle("hasImage", hasImage);
@@ -1181,7 +1183,7 @@ function renderCraftImage(dataUrl) {
 
 function renderPictureOfDay(dataUrl) {
   const hasImage = Boolean(dataUrl);
-  els.pictureOfDayPreview.src = hasImage ? dataUrl : "";
+  journalPhotoStorage.bind(els.pictureOfDayPreview, dataUrl).catch(() => setSaveStatus("Couldn’t load the saved daily photo."));
   els.pictureOfDayPreview.style.display = hasImage ? "block" : "none";
   els.pictureOfDayHint.style.display = hasImage ? "none" : "block";
   els.pictureOfDayPreview.closest(".pictureOfDayFrame")?.classList.toggle("hasImage", hasImage);
@@ -1200,51 +1202,59 @@ function awardStarIfEligible(entries, iso) {
 }
 
 function saveMorning() {
-  const entries = loadAllEntries();
-  const iso = toISODate(selectedDate);
-  const entry = getEntry(entries, iso);
+  try {
+    const entries = loadAllEntries();
+    const iso = toISODate(selectedDate);
+    const entry = getEntry(entries, iso);
 
-  const reading = document.getElementById("readingAnswer");
-  if (reading) entry.morning[selectedDate.getDay() === 0 ? "readingTitle" : "readingProgress"] = reading.value;
-  entry.morning.goalsToday = els.goalsToday.value;
-  entry.morning.lookingForwardTo = els.lookingForwardTo.value;
-  entry.morning.needToDoToday = els.needToDoToday.value;
-  entry.morning.craftDescription = els.craftDescription.value;
-  mealJournal.writeTo(entry.morning);
-  entry.morning.craftImageDataUrl = currentCraftImageDataUrl || "";
-  entry.morning.pictureOfDayDataUrl = currentPictureOfDayDataUrl || "";
-  entry.updatedAt = Date.now();
+    const reading = document.getElementById("readingAnswer");
+    if (reading) entry.morning[selectedDate.getDay() === 0 ? "readingTitle" : "readingProgress"] = reading.value;
+    entry.morning.goalsToday = els.goalsToday.value;
+    entry.morning.lookingForwardTo = els.lookingForwardTo.value;
+    entry.morning.needToDoToday = els.needToDoToday.value;
+    entry.morning.craftDescription = els.craftDescription.value;
+    mealJournal.writeTo(entry.morning);
+    entry.morning.craftImageDataUrl = currentCraftImageDataUrl || "";
+    entry.morning.pictureOfDayDataUrl = currentPictureOfDayDataUrl || "";
+    entry.updatedAt = Date.now();
 
-  const gotStar = awardStarIfEligible(entries, iso);
-  saveAllEntries(entries);
-  renderSelectedDateHeader();
-  if (gotStar) {
-    showStarCelebration();
-    playStarSound();
+    const gotStar = awardStarIfEligible(entries, iso);
+    saveAllEntries(entries);
+    renderSelectedDateHeader();
+    if (gotStar) {
+      showStarCelebration();
+      playStarSound();
+    }
+    setSaveStatus(gotStar ? "Saved. You earned ⭐ for completing both pages!" : "Saved.");
+  } catch {
+    setSaveStatus("Couldn’t save your morning writing. Your answers are still here. Please try again.");
   }
-  setSaveStatus(gotStar ? "Saved. You earned ⭐ for completing both pages!" : "Saved.");
 }
 
 function saveNight() {
-  const entries = loadAllEntries();
-  const iso = toISODate(selectedDate);
-  const entry = getEntry(entries, iso);
+  try {
+    const entries = loadAllEntries();
+    const iso = toISODate(selectedDate);
+    const entry = getEntry(entries, iso);
 
-  entry.night.gratefulFor = els.gratefulFor.value;
-  entry.night.madeMeHappy = els.madeMeHappy.value;
-  entry.night.betterTomorrow = els.betterTomorrow.value;
-  if (selectedDate.getDay() === 0) entry.night.weeklyGoal = els.weeklyGoal.value;
-  entry.night.madeTodayBetter = els.madeTodayBetter.value;
-  entry.updatedAt = Date.now();
+    entry.night.gratefulFor = els.gratefulFor.value;
+    entry.night.madeMeHappy = els.madeMeHappy.value;
+    entry.night.betterTomorrow = els.betterTomorrow.value;
+    if (selectedDate.getDay() === 0) entry.night.weeklyGoal = els.weeklyGoal.value;
+    entry.night.madeTodayBetter = els.madeTodayBetter.value;
+    entry.updatedAt = Date.now();
 
-  const gotStar = awardStarIfEligible(entries, iso);
-  saveAllEntries(entries);
-  renderSelectedDateHeader();
-  if (gotStar) {
-    showStarCelebration();
-    playStarSound();
+    const gotStar = awardStarIfEligible(entries, iso);
+    saveAllEntries(entries);
+    renderSelectedDateHeader();
+    if (gotStar) {
+      showStarCelebration();
+      playStarSound();
+    }
+    setSaveStatus(gotStar ? "Saved. You earned ⭐ for completing both pages!" : "Saved.");
+  } catch {
+    setSaveStatus("Couldn’t save your night writing. Your answers are still here. Please try again.");
   }
-  setSaveStatus(gotStar ? "Saved. You earned ⭐ for completing both pages!" : "Saved.");
 }
 
 // Pointer Events support fingers, Apple Pencil, and mice with the same interaction.
@@ -1490,45 +1500,27 @@ function saveCraftImage(dataUrl) {
 }
 
 async function journalPhotoUrl(file) {
-  if (file.size <= 1_500_000) {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(reader.result);
-      reader.onerror = () => reject(reader.error);
-      reader.readAsDataURL(file);
-    });
-  }
-  const url = URL.createObjectURL(file);
-  try {
-    const image = new Image();
-    image.src = url;
-    await image.decode();
-    const scale = Math.min(1, 1440 / Math.max(image.naturalWidth, image.naturalHeight));
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
-    canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
-    const context = canvas.getContext("2d");
-    context.fillStyle = "white";
-    context.fillRect(0, 0, canvas.width, canvas.height);
-    context.drawImage(image, 0, 0, canvas.width, canvas.height);
-    return canvas.toDataURL("image/jpeg", 0.78);
-  } finally {
-    URL.revokeObjectURL(url);
-  }
+  return journalPhotoStorage.prepare(file);
 }
 
 async function onCraftImageSelected(file) {
   if (!file) return;
   const date = toISODate(selectedDate);
   const input = els.craftImageInput;
+  let storedPhoto = "";
   try {
     const dataUrl = await journalPhotoUrl(file);
-    if (toISODate(selectedDate) !== date || input.files[0] !== file) return;
+    storedPhoto = dataUrl;
+    if (toISODate(selectedDate) !== date || input.files[0] !== file) {
+      await journalPhotoStorage.discard(dataUrl, STORAGE_KEY).catch(() => {});
+      return;
+    }
     saveCraftImage(dataUrl);
     currentCraftImageDataUrl = dataUrl;
     renderCraftImage(dataUrl);
     setSaveStatus("Saved craft picture.");
   } catch {
+    if (storedPhoto) await journalPhotoStorage.discard(storedPhoto, STORAGE_KEY).catch(() => {});
     setSaveStatus("Couldn’t save that picture. Try another photo or a smaller copy.");
   } finally {
     if (input.files[0] === file) input.value = "";
@@ -1536,10 +1528,14 @@ async function onCraftImageSelected(file) {
 }
 
 function removeCraftImage() {
-  currentCraftImageDataUrl = "";
-  renderCraftImage("");
-  saveCraftImage("");
-  setSaveStatus("Removed craft picture.");
+  try {
+    saveCraftImage("");
+    currentCraftImageDataUrl = "";
+    renderCraftImage("");
+    setSaveStatus("Removed craft picture.");
+  } catch {
+    setSaveStatus("Couldn’t remove the craft photo. Please try again.");
+  }
 }
 
 function savePictureOfDay(dataUrl) {
@@ -1557,14 +1553,20 @@ async function onPictureOfDaySelected(file) {
   if (!file) return;
   const date = toISODate(selectedDate);
   const input = els.pictureOfDayInput;
+  let storedPhoto = "";
   try {
     const dataUrl = await journalPhotoUrl(file);
-    if (toISODate(selectedDate) !== date || input.files[0] !== file) return;
+    storedPhoto = dataUrl;
+    if (toISODate(selectedDate) !== date || input.files[0] !== file) {
+      await journalPhotoStorage.discard(dataUrl, STORAGE_KEY).catch(() => {});
+      return;
+    }
     savePictureOfDay(dataUrl);
     currentPictureOfDayDataUrl = dataUrl;
     renderPictureOfDay(dataUrl);
     setSaveStatus("Picture of the day saved.");
   } catch {
+    if (storedPhoto) await journalPhotoStorage.discard(storedPhoto, STORAGE_KEY).catch(() => {});
     setSaveStatus("Couldn’t save that picture. Try another photo or a smaller copy.");
   } finally {
     if (input.files[0] === file) input.value = "";
@@ -1572,10 +1574,14 @@ async function onPictureOfDaySelected(file) {
 }
 
 function removePictureOfDay() {
-  currentPictureOfDayDataUrl = "";
-  renderPictureOfDay("");
-  savePictureOfDay("");
-  setSaveStatus("Removed picture of the day.");
+  try {
+    savePictureOfDay("");
+    currentPictureOfDayDataUrl = "";
+    renderPictureOfDay("");
+    setSaveStatus("Removed picture of the day.");
+  } catch {
+    setSaveStatus("Couldn’t remove the daily photo. Please try again.");
+  }
 }
 
 function shiftMonth(delta) {
@@ -1656,7 +1662,8 @@ function wireEvents() {
   }
 }
 
-function init() {
+async function init() {
+  const photoMigrationFailed = await journalPhotoStorage.migrate(STORAGE_KEY);
   const today = new Date();
   if (openDecemberJournal(today, true)) return;
   viewYear = today.getFullYear();
@@ -1671,6 +1678,7 @@ function init() {
     saveEntries: saveAllEntries,
     refresh: renderSelectedDateHeader,
     photoUrl: journalPhotoUrl,
+    discardPhoto: ref => journalPhotoStorage.discard(ref, STORAGE_KEY),
     resize: () => requestAnimationFrame(syncFlipMinHeight),
   });
   wireEvents();
@@ -1683,6 +1691,7 @@ function init() {
   renderSelectedDateHeader();
   loadEntryIntoForm();
   syncFlipMinHeight();
+  if (photoMigrationFailed) setSaveStatus("Your older photos are still saved. We couldn’t move them to the new photo storage yet.");
 }
 
 init();

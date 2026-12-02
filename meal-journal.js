@@ -17,8 +17,9 @@ const mealJournal = (() => {
 
   function renderPhoto() {
     const hasImage = Boolean(imageDataUrl);
-    if (hasImage) els.preview.src = imageDataUrl;
-    else els.preview.removeAttribute("src");
+    journalPhotoStorage.bind(els.preview, imageDataUrl).catch(() => {
+      els.status.textContent = "Couldn’t load the saved meal photo.";
+    });
     els.frame.classList.toggle("hasImage", hasImage);
     els.frame.hidden = !hasImage;
     els.removeButton.hidden = !hasImage;
@@ -67,14 +68,20 @@ const mealJournal = (() => {
     setBusy(true);
     els.status.textContent = "Preparing your meal photo…";
     resize();
+    let storedPhoto = "";
     try {
       const dataUrl = await adapter.photoUrl(file);
-      if (request !== photoRequest || adapter.getDate() !== date || els.imageInput.files[0] !== file) return;
+      storedPhoto = dataUrl;
+      if (request !== photoRequest || adapter.getDate() !== date || els.imageInput.files[0] !== file) {
+        await adapter.discardPhoto(dataUrl).catch(() => {});
+        return;
+      }
       saveFields({ mealImageDataUrl: dataUrl });
       imageDataUrl = dataUrl;
       renderPhoto();
       els.status.textContent = "Meal photo saved. Add your reflection and choose Save my meal.";
     } catch {
+      if (storedPhoto) await adapter.discardPhoto(storedPhoto).catch(() => {});
       if (request === photoRequest && adapter.getDate() === date) {
         els.status.textContent = "Couldn’t save that meal photo. Try another photo or a smaller copy.";
       }
