@@ -2451,7 +2451,57 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
  -->
-</head>
+<style id="cooking-placeholder-styles">
+/* Cooking with Charlize: a preview beside the weekly craft. */
+.cookingPanel {
+  color: #24362b;
+  background: #fff8e8;
+  border: 1px solid #b8804f;
+  border-radius: 1.35rem;
+  padding: clamp(.75rem, 2.5vw, 1.3rem);
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.cookingPanel #cookingTitle {
+  color: #24362b;
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+}
+.cookingIntro { margin-block: .4rem 1rem; }
+.cookingPanel .cookingActivity {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  align-items: stretch;
+}
+.cookingPreview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 13rem;
+  padding: 1rem;
+  border: 2px dashed #b8804f;
+  border-radius: 1.1rem;
+  background: #fffdf7;
+  text-align: center;
+  box-sizing: border-box;
+}
+.cookingIcon { font-size: 3rem; line-height: 1.2; }
+.cookingPreview strong { font-size: 1.25rem; }
+.cookingDetails { min-width: 0; line-height: 1.55; }
+.cookingDetails h3 { margin-block-start: 0; }
+.cookingGrownups {
+  padding: .75rem;
+  border-radius: .75rem;
+  background: #f3ead8;
+  font-size: 1rem;
+}
+@media (max-width: 720px) {
+  .cookingPanel .cookingActivity { grid-template-columns: minmax(0, 1fr); }
+  .cookingPreview { min-height: 10rem; }
+}
+</style>
+  </head>
   <body>
     <div id="moonThemeScene" class="moonThemeScene" aria-hidden="true">
       <div id="moonThemeMoon" class="moonThemeMoon"></div>
@@ -2867,6 +2917,28 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
                   <span id="craftStatus" role="status"></span>
                 </div>
 
+                </section>
+
+                <div class="divider"></div>
+
+                <section class="cookingPanel" id="cooking-with-charlize" aria-labelledby="cookingTitle">
+                  <h2 class="sectionTitle" id="cookingTitle">Cooking with Charlize</h2>
+                  <p class="cookingIntro">A little creativity. A little mixing. Something delicious to share.</p>
+                  <div class="craftRow cookingActivity">
+                    <div class="cookingPreview">
+                      <span class="cookingIcon" aria-hidden="true">🥣</span>
+                      <strong>Coming soon</strong>
+                      <span>Our first recipe &amp; cooking video</span>
+                      <strong class="cookingPartnership">Featuring HelloFresh</strong>
+                      <span class="cookingConcept">Collaboration concept · Partnership not yet confirmed</span>
+                    </div>
+                    <div class="cookingDetails">
+                      <h3>Little chefs, big ideas</h3>
+                      <p>Join Charlize in the kitchen for simple recipes to make with a grown-up.</p>
+                      <p>We’ll measure, mix, and create together, one step at a time. Our first cooking adventure is on the way!</p>
+                      <p class="cookingGrownups"><strong>For grown-ups:</strong> Cook together and take the lead with sharp tools, heat, and any steps your little chef needs help with.</p>
+                    </div>
+                  </div>
                 </section>
 
                 <div class="divider"></div>

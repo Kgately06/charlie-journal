@@ -1538,3 +1538,52 @@ body[data-theme="sparkle"] .pageCard {
 .calendarItem--holiday { background-color: #fbe6a3; color: #594000; }
 .calendarItem--event { background-color: #cfe9fc; color: #143f63; }
 .calendarItem--reminder { background-color: #eadcf9; color: #48225e; }
+
+/* Cooking with Charlize: a preview beside the weekly craft. */
+.cookingPanel {
+  color: #24362b;
+  background: #fff8e8;
+  border: 1px solid #b8804f;
+  border-radius: 1.35rem;
+  padding: clamp(.75rem, 2.5vw, 1.3rem);
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.cookingPanel #cookingTitle {
+  color: #24362b;
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+}
+.cookingIntro { margin-block: .4rem 1rem; }
+.cookingPanel .cookingActivity {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  align-items: stretch;
+}
+.cookingPreview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 13rem;
+  padding: 1rem;
+  border: 2px dashed #b8804f;
+  border-radius: 1.1rem;
+  background: #fffdf7;
+  text-align: center;
+  box-sizing: border-box;
+}
+.cookingIcon { font-size: 3rem; line-height: 1.2; }
+.cookingPreview strong { font-size: 1.25rem; }
+.cookingDetails { min-width: 0; line-height: 1.55; }
+.cookingDetails h3 { margin-block-start: 0; }
+.cookingGrownups {
+  padding: .75rem;
+  border-radius: .75rem;
+  background: #f3ead8;
+  font-size: 1rem;
+}
+@media (max-width: 720px) {
+  .cookingPanel .cookingActivity { grid-template-columns: minmax(0, 1fr); }
+  .cookingPreview { min-height: 10rem; }
+}
