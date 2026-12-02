@@ -203,6 +203,10 @@ body:is([data-theme="fairy-light-forest"], [data-theme="jewel-pink-forest"], [da
 #journalTopControls button[aria-pressed="true"]:is(#morningQuick, #nightQuick) { outline:2px solid currentColor; outline-offset:1px; }
 </style>
 <link rel="stylesheet" href="daily-affirmations.css">
+<style>
+#morningTab, #nightTab { font-size: 1rem; line-height: 1.25; }
+#journalTopControls > button { font-size: 1rem; line-height: 1.25; }
+</style>
 </head>
   <body>
     <div id="moonThemeScene" class="moonThemeScene" aria-hidden="true">
@@ -256,9 +260,8 @@ body:is([data-theme="fairy-light-forest"], [data-theme="jewel-pink-forest"], [da
         </div>
 
         <div class="journalControls" id="journalTopControls">
-
-          <button class="soundBtn" type="button" aria-controls="musicPanel" aria-expanded="false" id="musicToggle">🎵 Music</button>
           <button class="soundBtn" id="morningQuick" type="button" aria-controls="morningPage" aria-pressed="true">🌅 Morning</button>
+          <button class="soundBtn" type="button" aria-controls="musicPanel" aria-expanded="false" id="musicToggle">🎵 Music</button>
           <button class="soundBtn" id="nightQuick" type="button" aria-controls="nightPage" aria-pressed="false">🌙 Night</button>
         </div>
 
