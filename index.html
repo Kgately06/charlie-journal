@@ -196,6 +196,11 @@ body:is([data-theme="fairy-light-forest"], [data-theme="jewel-pink-forest"], [da
   color: #fff8e8;
 }
 </style>
+<style>
+#journalTopControls { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; }
+#journalTopControls > button { width:auto; flex:0 1 auto; }
+#journalTopControls button[aria-pressed="true"]:is(#morningQuick, #nightQuick) { outline:2px solid currentColor; outline-offset:1px; }
+</style>
 </head>
   <body>
     <div id="moonThemeScene" class="moonThemeScene" aria-hidden="true">
@@ -248,9 +253,11 @@ body:is([data-theme="fairy-light-forest"], [data-theme="jewel-pink-forest"], [da
           </div>
         </div>
 
-        <div class="journalControls">
+        <div class="journalControls" id="journalTopControls">
           <button class="soundBtn" id="soundToggleBtn" type="button" aria-label="Page-flip and reward sounds" aria-pressed="true">🔊 Effects On</button>
           <button class="soundBtn" type="button" aria-controls="musicPanel" aria-expanded="false" id="musicToggle">🎵 Music</button>
+          <button class="soundBtn" id="morningQuick" type="button" aria-controls="morningPage" aria-pressed="true">🌅 Morning</button>
+          <button class="soundBtn" id="nightQuick" type="button" aria-controls="nightPage" aria-pressed="false">🌙 Night</button>
         </div>
 
         <section id="musicPanel" aria-label="Music playlist" hidden>

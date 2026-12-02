@@ -790,6 +790,8 @@ function syncFlipMinHeight() {
 
 function setActiveTab(tab) {
   const isMorning = tab === "morning";
+  document.getElementById("morningQuick").setAttribute("aria-pressed", String(isMorning));
+  document.getElementById("nightQuick").setAttribute("aria-pressed", String(!isMorning));
   els.morningTab.classList.toggle("isActive", isMorning);
   els.nightTab.classList.toggle("isActive", !isMorning);
   els.morningTab.setAttribute("aria-selected", String(isMorning));
@@ -1617,6 +1619,8 @@ function shiftMonth(delta) {
 }
 
 function wireEvents() {
+  document.getElementById("morningQuick").addEventListener("click", () => els.morningTab.click());
+  document.getElementById("nightQuick").addEventListener("click", () => els.nightTab.click());
   if (els.prevMonthBtn) els.prevMonthBtn.addEventListener("click", (e) => { e.preventDefault(); shiftMonth(-1); });
   if (els.nextMonthBtn) els.nextMonthBtn.addEventListener("click", (e) => { e.preventDefault(); shiftMonth(1); });
   if (els.todayBtn) els.todayBtn.addEventListener("click", (e) => {

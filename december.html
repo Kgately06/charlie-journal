@@ -2507,7 +2507,23 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 .mealPhotoFrame { width: 100%; max-width: 22rem; }
 #mealStatus { font-size: 1rem; line-height: 1.5; }
 </style>
-  </head>
+  <style>
+/* Use one portrait frame for every day/night outfit. */
+#weatherCard img.weatherJudy {
+  width: 100%;
+  height: 230px;
+  aspect-ratio: auto;
+  object-fit: contain;
+  object-position: center;
+  align-self: center;
+}
+</style>
+<style>
+#journalTopControls { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; }
+#journalTopControls > button { width:auto; flex:0 1 auto; }
+#journalTopControls button[aria-pressed="true"]:is(#morningQuick, #nightQuick) { outline:2px solid currentColor; outline-offset:1px; }
+</style>
+</head>
   <body>
     <div id="moonThemeScene" class="moonThemeScene" aria-hidden="true">
       <div id="moonThemeMoon" class="moonThemeMoon"></div>
@@ -2560,9 +2576,11 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
           </div>
         </div>
 
-        <div class="journalControls">
+        <div class="journalControls" id="journalTopControls">
           <button class="soundBtn" id="soundToggleBtn" type="button" aria-label="Page-flip and reward sounds" aria-pressed="true">🔊 Effects On</button>
           <button class="soundBtn" type="button" aria-controls="musicPanel" aria-expanded="false" id="musicToggle"><span aria-hidden="true" style="color:#ffd05a">♫</span> Music</button>
+          <button class="soundBtn" id="morningQuick" type="button" aria-controls="morningPage" aria-pressed="true">🌅 Morning</button>
+          <button class="soundBtn" id="nightQuick" type="button" aria-controls="nightPage" aria-pressed="false">🌙 Night</button>
         </div>
 
         <section id="musicPanel" aria-label="Music playlist" hidden>
@@ -5225,6 +5243,8 @@ function syncFlipMinHeight() {
 
 function setActiveTab(tab) {
   const isMorning = tab === "morning";
+  document.getElementById("morningQuick").setAttribute("aria-pressed", String(isMorning));
+  document.getElementById("nightQuick").setAttribute("aria-pressed", String(!isMorning));
   els.morningTab.classList.toggle("isActive", isMorning);
   els.nightTab.classList.toggle("isActive", !isMorning);
   els.morningTab.setAttribute("aria-selected", String(isMorning));
@@ -6098,6 +6118,8 @@ function shiftMonth(delta) {
 }
 
 function wireEvents() {
+  document.getElementById("morningQuick").addEventListener("click", () => els.morningTab.click());
+  document.getElementById("nightQuick").addEventListener("click", () => els.nightTab.click());
   document.getElementById("weatherRefresh").addEventListener("click", () => getWeatherAndShow(false, true));
   document.getElementById("weatherLocationBtn").addEventListener("click", () => getWeatherAndShow(true, true));
   if (els.prevMonthBtn) els.prevMonthBtn.addEventListener("click", (e) => { e.preventDefault(); shiftMonth(-1); });
