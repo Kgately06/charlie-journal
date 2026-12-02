@@ -2523,6 +2523,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #journalTopControls > button { width:auto; flex:0 1 auto; }
 #journalTopControls button[aria-pressed="true"]:is(#morningQuick, #nightQuick) { outline:2px solid currentColor; outline-offset:1px; }
 </style>
+<link rel="stylesheet" href="daily-affirmations.css">
 </head>
   <body>
     <div id="moonThemeScene" class="moonThemeScene" aria-hidden="true">
@@ -3471,6 +3472,7 @@ document.addEventListener("DOMContentLoaded", initCalendarSharing);
 <script src="meal-journal.js"></script>
 <script src="journal-drafts.js"></script>
 <script src="journal-navigation.js"></script>
+<script src="daily-affirmations.js"></script>
 <script src="cursor-touch.js"></script>
 <script src="judy-holiday-outfits.js"></script>
 <script>const STORAGE_KEY = "cj.entries.v1";
@@ -4914,6 +4916,7 @@ function applyTheme(theme, { save = true } = {}) {
   document.querySelectorAll(".notebookNotes span").forEach((note, index) => {
     note.textContent = notes[index];
   });
+  dailyAffirmations.render(selectedDate || new Date());
   try {
     if (save) localStorage.setItem(themeStorageKey(), next);
   } catch {
@@ -5278,6 +5281,7 @@ function selectDate(d) {
 }
 
 function renderSelectedDateHeader() {
+  dailyAffirmations.render(selectedDate);
   refreshJudyOutfit();
   els.selectedDateText.textContent = formatLongDate(selectedDate);
   const forestDate = document.getElementById("forestDate");
@@ -5985,7 +5989,7 @@ function createScratchTicket(canvas, text, button, field, choices) {
     activePointer = null;
     strokes = [];
     const daily = DECEMBER_AFFIRMATIONS[document.body.dataset.theme]?.[field];
-    message = saved || (daily ? daily[selectedDate.getDate() - 1] : pickAnother());
+    message = saved || dailyAffirmations.scratch(selectedDate, field);
     revealed = Boolean(saved) && !decemberThemes.has(document.body.dataset.theme);
     canvas.hidden = revealed || !ctx;
     text.textContent = revealed || ctx ? `“${message}”` : "";

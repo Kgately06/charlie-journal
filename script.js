@@ -366,6 +366,7 @@ function applyTheme(theme, { save = true } = {}) {
   document.querySelectorAll(".notebookNotes span").forEach((note, index) => {
     note.textContent = notes[index];
   });
+  dailyAffirmations.render(selectedDate || new Date());
   try {
     if (save) localStorage.setItem(themeStorageKey(), next);
   } catch {
@@ -830,6 +831,7 @@ function selectDate(d) {
 }
 
 function renderSelectedDateHeader() {
+  dailyAffirmations.render(selectedDate);
   refreshJudyOutfit();
   els.selectedDateText.textContent = formatLongDate(selectedDate);
   const entries = loadAllEntries();
@@ -1499,7 +1501,7 @@ function createScratchTicket(canvas, text, button, field, choices) {
       stopTyping();
       activePointer = null;
       strokes = [];
-      message = saved || pick();
+      message = saved || dailyAffirmations.scratch(selectedDate, field);
       revealed = Boolean(saved);
       canvas.hidden = revealed || !ctx;
       text.textContent = `“${message}”`;
