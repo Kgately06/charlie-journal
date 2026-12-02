@@ -25,12 +25,32 @@ const journalNavigation = (() => {
     else window.location.assign(url.href);
   }
 
+  let cancelPageScroll = () => {};
   function showPageTop(tab) {
-    // Wait for the page flip's layout update, then leave focus on the visible tab.
-    requestAnimationFrame(() => {
-      tab.focus({ preventScroll: true });
-      tab.scrollIntoView({ block: "start", behavior: "instant" });
-    });
+    cancelPageScroll();
+    const flip = document.getElementById("pageFlip");
+    let timer;
+    function align() {
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        tab.focus({ preventScroll: true });
+        // Use document coordinates so mobile scroll anchoring cannot pick an ancestor.
+        const top = window.scrollY + tab.getBoundingClientRect().top - 12;
+        window.scrollTo({ top: Math.max(0, top), behavior: "instant" });
+      }));
+    }
+    function cleanup() {
+      clearTimeout(timer);
+      flip?.removeEventListener("transitionend", onTransition);
+    }
+    function finish() { cleanup(); align(); }
+    function onTransition(event) {
+      if (event.target === flip && event.propertyName === "transform") finish();
+    }
+    flip?.addEventListener("transitionend", onTransition);
+    // Also handles reduced motion and browsers that omit transitionend.
+    timer = setTimeout(finish, 650);
+    cancelPageScroll = cleanup;
+    align();
   }
 
   return { initialDate, shiftedDate, openEdition, showPageTop };
