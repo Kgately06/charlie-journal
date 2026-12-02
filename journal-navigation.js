@@ -32,10 +32,10 @@ const journalNavigation = (() => {
     let timer;
     function align() {
       requestAnimationFrame(() => requestAnimationFrame(() => {
-        tab.focus({ preventScroll: true });
-        // Use document coordinates so mobile scroll anchoring cannot pick an ancestor.
-        const top = window.scrollY + tab.getBoundingClientRect().top - 12;
-        window.scrollTo({ top: Math.max(0, top), behavior: "instant" });
+        // Keep keyboard focus in the header, without pulling the screen back to the tabs.
+        const headerControl = document.getElementById(tab.id === "nightTab" ? "nightQuick" : "morningQuick");
+        (headerControl || tab).focus({ preventScroll: true });
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
       }));
     }
     function cleanup() {
