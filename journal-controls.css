@@ -1,0 +1,32 @@
+/* Give the main page switches and music equal, prominent touch targets. */
+#journalTopControls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(100%, 34rem);
+  max-width: 34rem;
+  box-sizing: border-box;
+  gap: 8px;
+  padding: 6px 4px;
+}
+#journalTopControls > :is(#morningQuick, #musicToggle, #nightQuick) {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 7px 4px;
+  height: 48px;
+  white-space: nowrap;
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+@media (max-width: 360px) {
+  #journalTopControls > :is(#morningQuick, #musicToggle, #nightQuick) { font-size: 1rem; padding-inline: 2px; }
+}
+
+/* Keep the Christmas countdown easy to spot beside the weather. */
+#weatherCard #christmasCountdown {
+  font-size: clamp(1.35rem, 5vw, 1.75rem);
+  font-weight: 900;
+  line-height: 1.25;
+}
