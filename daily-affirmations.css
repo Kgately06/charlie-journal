@@ -15,3 +15,14 @@
 }
 #morningPage .notebookNotes span, #nightPage .notebookNotes span { color: #173f2a !important; text-shadow: none !important; }
 #morningPage .notebookNotes span[hidden], #nightPage .notebookNotes span[hidden] { display: none; }
+
+/* Keep longer encouragement messages comfortable to read without dominating the page. */
+#morningPage .notebookNotes, #nightPage .notebookNotes,
+#morningPage .notebookNotes span, #nightPage .notebookNotes span {
+  font-size: 1rem !important;
+  line-height: 1.45;
+}
+#morningPage .affirmationText, #nightPage .affirmationText {
+  font-size: 1.125rem !important;
+  line-height: 1.45;
+}

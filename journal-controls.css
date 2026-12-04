@@ -26,6 +26,7 @@
 
 /* Keep the Christmas countdown easy to spot beside the weather. */
 #weatherCard #christmasCountdown {
+  color: #b21832;
   font-size: clamp(1.35rem, 5vw, 1.75rem);
   font-weight: 900;
   line-height: 1.25;
