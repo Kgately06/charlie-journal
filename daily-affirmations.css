@@ -19,10 +19,10 @@
 /* Keep longer encouragement messages comfortable to read without dominating the page. */
 #morningPage .notebookNotes, #nightPage .notebookNotes,
 #morningPage .notebookNotes span, #nightPage .notebookNotes span {
-  font-size: 1.375rem !important;
+  font-size: 1.625rem !important;
   line-height: 1.45;
 }
 #morningPage .affirmationText, #nightPage .affirmationText {
-  font-size: 1.5rem !important;
+  font-size: 1.75rem !important;
   line-height: 1.45;
 }
