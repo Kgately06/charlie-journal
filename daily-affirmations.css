@@ -26,3 +26,11 @@
   font-size: 1.75rem !important;
   line-height: 1.45;
 }
+
+/* December's holiday themes override the handwritten font used in the regular journal.
+   Match the regular edition's affirmation lettering without changing other text. */
+:is(#morningPage, #nightPage):has(.journalHeadline) :is(.notebookNotes, .notebookNotes span, .affirmationText) {
+  font-family: "Comic Sans MS", "Marker Felt", cursive !important;
+  font-style: normal !important;
+  font-weight: 600 !important;
+}
