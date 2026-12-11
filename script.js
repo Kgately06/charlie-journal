@@ -590,20 +590,22 @@ const themeSelections = new Map();
 const decemberThemes = new Set(["fairy-light-forest", "jewel-pink-forest", "pink-gingerbread"]);
 
 function themeStorageKey() {
-  return viewMonthIndex === 11 ? "cj.decemberTheme.v1" : THEME_STORAGE_KEY;
+  return viewMonthIndex === 0 && viewYear === 2027 ? "cj.january2027Theme.v1" : viewMonthIndex === 11 ? "cj.decemberTheme.v1" : THEME_STORAGE_KEY;
 }
 
 function syncThemePicker() {
   const isDecember = viewMonthIndex === 11;
+  const isJanuary = viewMonthIndex === 0 && viewYear === 2027;
+  januaryExperience.setMonth(isJanuary);
   const buttons = document.querySelectorAll(".themeBtn");
 
   buttons.forEach((button) => {
-    button.hidden = isDecember && !decemberThemes.has(button.dataset.theme);
+    button.hidden = isJanuary ? !januaryExperience.themes.has(button.dataset.theme) : januaryExperience.themes.has(button.dataset.theme) || (isDecember && !decemberThemes.has(button.dataset.theme));
     // Theme button styles may set display explicitly.
     button.style.display = button.hidden ? "none" : "";
   });
 
-  let theme = isDecember ? "fairy-light-forest" : "rainbow";
+  let theme = isJanuary ? "wish-upon-a-star" : isDecember ? "fairy-light-forest" : "rainbow";
   try {
     const stored = themeSelections.get(themeStorageKey()) || localStorage.getItem(themeStorageKey());
     if (stored && Array.from(buttons).some((button) => !button.hidden && button.dataset.theme === stored)) {
@@ -676,7 +678,10 @@ const CURSOR_SVG = {
 function setCursor(type) {
   let cursorPath = "";
 
-  if (type === "regular") {
+  if (januaryExperience.cursors.has(type)) {
+    cursorPath = getSvgCursor(januaryExperience.cursors.get(type));
+    trailType = null;
+  } else if (type === "regular") {
     trailType = null;
   } else if (type === "heart") {
     cursorPath = getSvgCursor('<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"><path fill="hotpink" stroke="crimson" d="M12 21 3 12C-3 4 7-1 12 6c5-7 15-2 9 6z"/></svg>');
@@ -722,7 +727,7 @@ function setCursor(type) {
   }
 
   try {
-    localStorage.setItem("cursorChoice", type);
+    localStorage.setItem(januaryExperience.cursorKey(), type);
   } catch {
     // ignore
   }
@@ -731,12 +736,14 @@ function setCursor(type) {
 function initCursor() {
   let saved = null;
   try {
-    saved = localStorage.getItem("cursorChoice");
+    saved = localStorage.getItem(januaryExperience.cursorKey());
   } catch {
     // ignore
   }
-  if (saved) {
+  if (saved && (!januaryExperience.cursors.has(saved) || januaryExperience.active())) {
     setCursor(saved);
+  } else {
+    setCursor("regular");
   }
 }
 
@@ -833,6 +840,7 @@ function renderSelectedDateHeader() {
   els.starsThisWeek.textContent = String(countStarsForWeek(entries, selectedDate));
   renderCompletionUI(entry);
   updateMoonPhaseUI();
+  januaryExperience.render(selectedDate);
 }
 
 function renderCompletionUI(entry) {
@@ -1703,6 +1711,7 @@ async function init() {
     resize: () => requestAnimationFrame(syncFlipMinHeight),
   });
   journalDrafts.init({ save: saveWritingDraft, status: setSaveStatus });
+  januaryExperience.mount();
   wireEvents();
   showWeatherCard(true);
   getWeatherAndShow();
@@ -1715,6 +1724,139 @@ async function init() {
   syncFlipMinHeight();
   if (photoMigrationFailed) setSaveStatus("Your older photos are still saved. We couldn’t move them to the new photo storage yet.");
 }
+
+
+/* January 2027: additive, browser-local activities; never writes journal entries. */
+const januaryExperience = (() => {
+  const themePairs = [["wish-upon-a-star","🌙 Wish Upon a Star"],["enchanted-winter","🌲 Enchanted Winter"],["cozy-cocoa-village","☕ Cozy Cocoa Village"],["northern-lights","🌌 Northern Lights"],["crystal-kingdom","💎 Crystal Kingdom"],["arctic-adventures","🐧 Arctic Adventures"]];
+  const themes = new Set(themePairs.map(([id]) => id));
+  const cursorShape = (shape) => '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">'+shape+'</svg>';
+  const cursors = new Map([
+    ["jan-moon",cursorShape('<path d="M18 2A10 10 0 1 0 22 17 9 9 0 0 1 18 2Z" fill="#ffdc82" stroke="#77548e"/>')],
+    ["jan-comet",cursorShape('<path d="m14 2 2 6 6 1-5 4 1 6-5-3-6 3 1-6-5-4 6-1z" fill="#ffd778" stroke="#8059ab"/><path d="m8 15-6 7m8-4-2 5" stroke="#a18be2" stroke-width="2"/>')],
+    ["jan-crystal",cursorShape('<path d="m12 1 9 7-9 15L3 8z" fill="#b7e8fc" stroke="#6654a0"/><path d="m3 8 18 0M12 1v22" stroke="#fff"/>')],
+    ["jan-penguin",cursorShape('<ellipse cx="12" cy="12" rx="9" ry="11" fill="#37466e"/><ellipse cx="12" cy="14" rx="6" ry="8" fill="white"/><circle cx="9" cy="8" r="1"/><circle cx="15" cy="8" r="1"/><path d="m9 11 6 0-3 4z" fill="#f4ae55"/>')]
+  ]);
+  const storageKey = "cj.january2027.activities.v1";
+  const labels = ["🌙 Moon","🌠 Shooting star","💎 Crystal","🐧 Penguin"];
+  const prompts = ["Dream Big","Be Brave","Believe in Yourself","Celebrate Your Progress","Look How Far You’ve Come"];
+  let on = false, root, status, monthDate, previousDay;
+  function read() {
+    const raw = localStorage.getItem(storageKey);
+    if (!raw) return {};
+    const data = JSON.parse(raw);
+    if (!data || typeof data !== "object" || Array.isArray(data)) throw Error("Invalid activity data");
+    return data;
+  }
+  function save(mutator) {
+    try {
+      const data = read();
+      mutator(data);
+      localStorage.setItem(storageKey, JSON.stringify(data));
+      status.textContent = "Saved on this device. ✨";
+      return true;
+    } catch { status.textContent = "Could not save. Keep your words here and try again."; return false; }
+  }
+  function setMonth(next) {
+    const changed = on !== next;
+    on = next;
+    if (root) root.hidden = !on;
+    for (const button of document.querySelectorAll(".cursorButtons button")) {
+      const action = button.getAttribute("onclick") || "";
+      const seasonal = button.hasAttribute("data-january-cursor");
+      if (!seasonal && !/setCursor\('(turkey|reindeer)'\)/.test(action)) continue;
+      button.hidden = seasonal ? !on : on;
+      button.style.display = button.hidden ? "none" : "";
+    }
+    if (changed) { previousDay = undefined; initCursor(); if(!on){ const h=document.getElementById("dailyMathTitle"); if(h) h.textContent="⭐ Daily Math Stars"; } }
+  }
+  function cursorKey() { return on ? "cj.january2027.cursor.v1" : "cursorChoice"; }
+  function mount() {
+    const style = document.createElement("link");
+    style.rel = "stylesheet"; style.href = "january-2027.css"; document.head.append(style);
+    const group = document.querySelector(".themeButtons");
+    for (const [id,label] of themePairs) {
+      const b = document.createElement("button"); b.type="button"; b.className="themeBtn"; b.dataset.theme=id; b.textContent=label; b.hidden=true; b.style.display="none"; group.append(b);
+    }
+    const cg = document.querySelector(".cursorButtons");
+    [...cursors.keys()].forEach((id,i)=>{
+      const b=document.createElement("button"); b.type="button"; b.textContent=labels[i]; b.dataset.januaryCursor=""; b.setAttribute("onclick","setCursor('"+id+"')"); b.hidden=true; b.style.display="none"; cg.append(b);
+    });
+    root = document.createElement("section");
+    root.id = "januaryAdventure"; root.hidden = true;
+    root.innerHTML = '<details><summary>🌟 January Adventures</summary><h2>New year, new adventures, same amazing me!</h2><p id="janFocus"></p><p class="janPrivacy">Your new activities are saved only in this browser. They are not shared or backed up.</p><details><summary>🎨 My 2027 Dream Board</summary><label>Something I want to learn<textarea id="janLearn" rows="2" maxlength="500"></textarea></label><label>Somewhere I want to explore<textarea id="janExplore" rows="2" maxlength="500"></textarea></label><label>Something kind I want to do<textarea id="janKind" rows="2" maxlength="500"></textarea></label><button id="janSaveBoard" type="button">Save my dream board</button></details><details><summary>💫 Wish Jar</summary><label>My wish for this year<textarea id="janWish" rows="2" maxlength="500"></textarea></label><button id="janAddWish" type="button">Add my wish</button><ul id="janWishes"></ul></details><details><summary>🌌 Build a Constellation</summary><p id="janStarTotal"></p><svg id="janSky" role="img" aria-label="Your earned stars" viewBox="0 0 320 165"></svg><p>Every journal and math star earned in January adds a star to your sky. Keep going!</p></details><details><summary>⏳ My 2027 Time Capsule</summary><div id="janCapsuleForm"><label>My favorite thing right now<textarea id="janFavorite" rows="2" maxlength="500"></textarea></label><label>Something I’m proud of<textarea id="janProud" rows="2" maxlength="500"></textarea></label><label>A message to future me<textarea id="janFuture" rows="2" maxlength="500"></textarea></label><button id="janSeal" type="button">Seal my time capsule</button></div><p id="janCapsuleMessage"></p><div id="janCapsuleReveal"></div></details><p id="janStatus" role="status" aria-live="polite"></p></details>';
+    document.querySelector("main.book").before(root);
+    status = root.querySelector("#janStatus");
+    const el = id => root.querySelector("#"+id);
+    const val = id => el(id).value.trim();
+    el("janSaveBoard").addEventListener("click",()=>save(d=>{d.board={learn:val("janLearn"),explore:val("janExplore"),kind:val("janKind")};}));
+    el("janAddWish").addEventListener("click",()=>{
+      const wish=val("janWish"); if(!wish){status.textContent="Write a wish first.";return;}
+      if(save(d=>{d.wishes=Array.isArray(d.wishes)?d.wishes:[];if(d.wishes.length>=100)throw Error("Wish jar full");d.wishes.push(wish);})) {el("janWish").value="";loadWishes();}
+    });
+    el("janSeal").addEventListener("click",()=>{
+      const values={favorite:val("janFavorite"),proud:val("janProud"),future:val("janFuture")};
+      if(!Object.values(values).some(Boolean)){status.textContent="Write something for future you first.";return;}
+      if(!window.confirm("Seal your capsule until December 31, 2027?"))return;
+      if(save(d=>{if(d.capsule)throw Error("Already sealed");d.capsule=values;})) loadCapsule();
+    });
+    document.addEventListener("click",e=>{if(on&&e.target.closest?.("#dailyMathChoices button"))queueMicrotask(refreshSky);});
+    window.addEventListener("storage",e=>{if(on&&(!e.key||e.key==="cj.math.v1"||e.key==="cj.entries.v1"))refreshSky();});
+    document.addEventListener("visibilitychange",()=>{if(on&&!document.hidden){refreshSky();loadCapsule();}});
+  }
+  function loadWishes() {
+    const list=root.querySelector("#janWishes");
+    try{
+      const wishes=read().wishes;
+      list.replaceChildren(...(Array.isArray(wishes)?wishes:[]).map((wish,i)=>{
+        const li=document.createElement("li"); const span=document.createElement("span");span.textContent=String(wish);
+        const b=document.createElement("button");b.type="button";b.textContent="Remove";b.setAttribute("aria-label","Remove wish "+(i+1));
+        b.addEventListener("click",()=>{if(window.confirm("Remove this wish?")&&save(d=>{d.wishes.splice(i,1);}))loadWishes();});
+        li.append(span,b);return li;
+      }));
+    }catch{status.textContent="Your wishes could not be loaded.";}
+  }
+  function loadCapsule(){
+    const form=root.querySelector("#janCapsuleForm"),msg=root.querySelector("#janCapsuleMessage"),reveal=root.querySelector("#janCapsuleReveal");
+    try{
+      const capsule=read().capsule, now=new Date(),unlocked=now>=new Date(2027,11,31);
+      form.hidden=!!capsule;reveal.replaceChildren();
+      msg.textContent=capsule?(unlocked?"Your time capsule is ready!":"Your time capsule is sealed until December 31, 2027. Keep using this same browser."):"Write to your future self, then seal your capsule.";
+      if(capsule&&unlocked)for(const [label,key] of [["My favorite thing","favorite"],["Something I was proud of","proud"],["My message","future"]]){
+        const p=document.createElement("p"),b=document.createElement("strong");b.textContent=label+": ";p.append(b,document.createTextNode(String(capsule[key]||"")));reveal.append(p);
+      }
+      if(capsule)form.querySelectorAll("textarea").forEach(t=>{t.value="";});
+    }catch{msg.textContent="Your capsule could not be loaded.";}
+  }
+  function refreshSky(){
+    if(!on||!root)return;
+    const svg=root.querySelector("#janSky"),label=root.querySelector("#janStarTotal"),ns="http://www.w3.org/2000/svg";
+    let count=0;
+    try {
+      const j=JSON.parse(localStorage.getItem("cj.entries.v1")||"{}"), m=JSON.parse(localStorage.getItem("cj.math.v1")||"{}");
+      for(let i=1;i<=31;i++){const k="2027-01-"+String(i).padStart(2,"0");count+=(j[k]?.starAwarded?1:0)+(Number.isInteger(m[k])&&m[k]>=0&&m[k]<=5?m[k]:0);}
+    }catch{label.textContent="Your stars could not be loaded.";return;}
+    label.textContent=count+" January stars earned";
+    svg.replaceChildren(); const points=[];
+    for(let i=0;i<count;i++)points.push([12+((i*73)%296),12+((i*47)%141)]);
+    const make=(tag,attrs)=>{const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));svg.append(e);return e;};
+    for(let i=1;i<points.length;i++)if(i%7!==0&&Math.hypot(points[i][0]-points[i-1][0],points[i][1]-points[i-1][1])<115)make("line",{x1:points[i-1][0],y1:points[i-1][1],x2:points[i][0],y2:points[i][1],stroke:"#c2c7fd","stroke-opacity":.5});
+    for(const [x,y] of points)make("path",{d:"M"+x+" "+(y-4)+" l1.3 2.7 3 .3-2.2 2 .6 3-2.7-1.5-2.7 1.5.6-3-2.2-2 3-.3z",fill:"#ffe39b"});
+    svg.setAttribute("aria-label",count+" stars in your January constellation");
+  }
+  function render(date){
+    if(!on||!root)return;
+    monthDate=date;
+    root.querySelector("#janFocus").textContent="This week: "+prompts[Math.min(4,Math.floor((date.getDate()-1)/7))];
+    if(previousDay===undefined){
+      try{const b=read().board||{};for(const [id,key] of [["janLearn","learn"],["janExplore","explore"],["janKind","kind"]])root.querySelector("#"+id).value=b[key]||"";}catch{status.textContent="Your dream board could not be loaded.";}
+      loadWishes();loadCapsule();
+    }
+    previousDay=date.getDate();refreshSky();
+    queueMicrotask(()=>{if(on){const heading=document.getElementById("dailyMathTitle");if(heading)heading.textContent="❄️ Snowball Math";}});
+  }
+  return {themes,cursors,active:()=>on,cursorKey,mount,setMonth,render};
+})();
 
 init();
 

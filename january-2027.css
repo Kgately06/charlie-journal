@@ -1,0 +1,23 @@
+/* January 2027 only. Shared journal layout and touch target dimensions remain unchanged. */
+#januaryAdventure[hidden], #januaryAdventure [hidden] {display:none!important}
+#januaryAdventure{box-sizing:border-box;width:min(100%,34rem);margin:12px auto;padding:14px;background:#fffafc;color:#332b42;border:2px solid #b7a4db;border-radius:18px;overflow-wrap:anywhere}
+#januaryAdventure summary{cursor:pointer;font-weight:800;min-height:48px;padding:12px 4px;color:#332b42}
+#januaryAdventure details details{border-top:1px solid #e3d9ef;margin-top:8px}
+#januaryAdventure h2{font-size:1.3rem;color:#332b42}
+#januaryAdventure p,#januaryAdventure label,#januaryAdventure li{color:#332b42;line-height:1.5}
+#januaryAdventure label{display:block;margin:10px 0;font-weight:600}
+#januaryAdventure textarea{display:block;width:100%;min-height:65px;border:1px solid #a995c4;border-radius:10px;background:white;color:#332b42;padding:9px;font:inherit;resize:vertical}
+#januaryAdventure button{min-height:48px;max-width:100%;padding:8px 14px;border:2px solid #a78acb;border-radius:12px;background:#fff;color:#332b42;font:inherit;font-weight:700;cursor:pointer}
+#januaryAdventure button:focus-visible,#januaryAdventure summary:focus-visible{outline:3px solid #7151a0;outline-offset:2px}
+#januaryAdventure ul{padding-left:20px}#januaryAdventure li{margin:8px 0}#januaryAdventure li button{margin-left:8px;font-size:.9rem}
+#janSky{width:100%;height:auto;display:block;background:#25234e;border-radius:12px}
+.janPrivacy{font-size:.9rem}
+body[data-theme="wish-upon-a-star"]{--bg0:#c4b7ed;--bg1:#f7d8ee;--ink:#332b42;--muted:#51445e;--paper:#fffafc;--paperEdge:#ded4e8;--binder:#c4b3de;--accent:#5e438a;--accent2:#e8ba72;background:#c4b7ed url("assets/january-2027/wish-upon-a-star.svg") center top/cover fixed no-repeat;}
+body[data-theme="enchanted-winter"]{--bg0:#b7d4e5;--bg1:#ede0fa;--ink:#332b42;--muted:#51445e;--paper:#fffafc;--paperEdge:#ded4e8;--binder:#c4b3de;--accent:#376768;--accent2:#e8ba72;background:#b7d4e5 url("assets/january-2027/enchanted-winter.svg") center top/cover fixed no-repeat;}
+body[data-theme="cozy-cocoa-village"]{--bg0:#e8c2d4;--bg1:#f9e6d5;--ink:#332b42;--muted:#51445e;--paper:#fffafc;--paperEdge:#ded4e8;--binder:#c4b3de;--accent:#85546c;--accent2:#e8ba72;background:#e8c2d4 url("assets/january-2027/cozy-cocoa-village.svg") center top/cover fixed no-repeat;}
+body[data-theme="northern-lights"]{--bg0:#8eafd9;--bg1:#b6eadc;--ink:#332b42;--muted:#51445e;--paper:#fffafc;--paperEdge:#ded4e8;--binder:#c4b3de;--accent:#315f78;--accent2:#e8ba72;background:#8eafd9 url("assets/january-2027/northern-lights.svg") center top/cover fixed no-repeat;}
+body[data-theme="crystal-kingdom"]{--bg0:#b5d7f5;--bg1:#f0d9fa;--ink:#332b42;--muted:#51445e;--paper:#fffafc;--paperEdge:#ded4e8;--binder:#c4b3de;--accent:#665396;--accent2:#e8ba72;background:#b5d7f5 url("assets/january-2027/crystal-kingdom.svg") center top/cover fixed no-repeat;}
+body[data-theme="arctic-adventures"]{--bg0:#bbdcec;--bg1:#f1e4f4;--ink:#332b42;--muted:#51445e;--paper:#fffafc;--paperEdge:#ded4e8;--binder:#c4b3de;--accent:#386980;--accent2:#e8ba72;background:#bbdcec url("assets/january-2027/arctic-adventures.svg") center top/cover fixed no-repeat;}
+body:is([data-theme="wish-upon-a-star"],[data-theme="enchanted-winter"],[data-theme="cozy-cocoa-village"],[data-theme="northern-lights"],[data-theme="crystal-kingdom"],[data-theme="arctic-adventures"]) :is(.pageFace,.calendarCard,.journalControls,.pageCard){background-color:rgba(255,250,252,.96);color:#332b42}
+body:is([data-theme="wish-upon-a-star"],[data-theme="enchanted-winter"],[data-theme="cozy-cocoa-village"],[data-theme="northern-lights"],[data-theme="crystal-kingdom"],[data-theme="arctic-adventures"]) .themeBtn.isActive{background:#fff5cd;color:#332b42;border-color:#72549a}
+@media(max-width:600px){body:is([data-theme="wish-upon-a-star"],[data-theme="enchanted-winter"],[data-theme="cozy-cocoa-village"],[data-theme="northern-lights"],[data-theme="crystal-kingdom"],[data-theme="arctic-adventures"]){background-attachment:scroll}}
