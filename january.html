@@ -2629,6 +2629,7 @@ html body[data-theme] .app :is(.moonPhaseWidgetLabel,.moonPhaseWidgetSpecial,.co
 html body[data-theme] .app textarea::placeholder{color:#745d7a!important}
 </style><style>
 .header .janCaption {width:100%;flex:0 0 auto;min-width:0;text-align:center}
+html body[data-theme] .app .header a.forestDate:has(#forestDate),
 html body[data-theme] .app .header .janCaption :is(.themeLabel,.cursorLabel) {
  display:flex;align-items:center;justify-content:center;width:fit-content;min-width:0;max-width:100%;
  margin-inline:auto;padding:.12em .35em;font-size:clamp(1rem,5vw,1.75rem);line-height:1.15;
@@ -2653,7 +2654,8 @@ html body[data-theme] .app .calendarControls #monthLabel {font-size:clamp(1rem,4
 @media(max-width:600px){
  html body[data-theme] .app .pageCard .field .labelText {font-size:1.0625rem!important}
 }
-</style></head>
+</style><style>html body[data-theme] .app .header a.forestDate:has(#forestDate) {font-weight:900!important;font-size:clamp(1rem,5vw,1.75rem)!important;line-height:1.15!important;padding:.12em .35em!important}
+html body[data-theme] .app .header #forestDate {font:inherit!important}</style></head>
   <body>
     <div id="moonThemeScene" class="moonThemeScene" aria-hidden="true">
       <div id="moonThemeMoon" class="moonThemeMoon"></div>
