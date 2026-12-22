@@ -814,7 +814,7 @@ function openSeasonalJournal(date, replaceHistory = false) {
   if (date.getFullYear() === 2027 && date.getMonth() === 0) {
     if (!journalDrafts.flush()) return true;
     const url = new URL("january.html", window.location.href);
-    if (!replaceHistory || url.searchParams.has("date")) {
+    if (!replaceHistory || new URLSearchParams(window.location.search).has("date")) {
       url.searchParams.set("date", "2027-01-" + String(date.getDate()).padStart(2, "0"));
     }
     if (replaceHistory) window.location.replace(url.href);
