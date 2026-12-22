@@ -2655,7 +2655,12 @@ html body[data-theme] .app .calendarControls #monthLabel {font-size:clamp(1rem,4
  html body[data-theme] .app .pageCard .field .labelText {font-size:1.0625rem!important}
 }
 </style><style>html body[data-theme] .app .header a.forestDate:has(#forestDate) {font-weight:900!important;font-size:clamp(1rem,5vw,1.75rem)!important;line-height:1.15!important;padding:.12em .35em!important}
-html body[data-theme] .app .header #forestDate {font:inherit!important}</style></head>
+html body[data-theme] .app .header #forestDate {font:inherit!important}</style><style>
+#journalTopControls {width:min(100%,30rem);gap:6px;padding:4px}
+#journalTopControls > button.soundBtn {font-size:1.0625rem!important;height:44px!important;min-height:44px!important;padding:4px 2px!important;white-space:normal}
+@media (max-width: 720px) {#journalTopControls > button.soundBtn {font-size:.94rem!important}}
+#dailyMath #dailyMathPrompt.isWaiting {font-size:clamp(1.05rem,4vw,1.25rem)!important;line-height:1.3}
+</style></head>
   <body>
     <div id="moonThemeScene" class="moonThemeScene" aria-hidden="true">
       <div id="moonThemeMoon" class="moonThemeMoon"></div>
@@ -5310,5 +5315,15 @@ if ("ResizeObserver" in window) {
 init();
 
 </script>
-</body>
+<script>
+{
+ const syncWaitingText=()=>{
+  const p=document.getElementById('dailyMathPrompt');
+  if(p)p.classList.toggle('isWaiting',p.textContent.trim()==='A fresh math game is waiting today.');
+ };
+ const mathObserver=new MutationObserver(syncWaitingText);
+ mathObserver.observe(document.body,{childList:true,subtree:true,characterData:true});
+ syncWaitingText();
+}
+</script></body>
 </html>
