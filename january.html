@@ -2682,7 +2682,20 @@ html body[data-theme] .app :is(.forestDate,.sectionTitle,.forestTitle,.calendarT
 }
 html body[data-theme] .app :is(.forestLinks a,.forestStars,.calendarCard,.pageCard,.field,button,.weatherCard,#januaryAdventure,.moonPhaseWidget):not(#unused){border-color:#c99ce1!important}
 html body[data-theme] .app :is(button.isActive,button[aria-pressed=true],#calendarGrid .dayBtn.isSelected):not(:disabled){box-shadow:inset 0 0 0 2px #9959bc!important}
-</style><style>#weatherCard img.weatherJudy.bunnySlippers {filter:none}</style></head>
+</style><style>#weatherCard img.weatherJudy.bunnySlippers {filter:none}</style><style id="january-affirmation-colors">
+html body[data-theme] .app .scratchCard {
+  border-color:#c99ce1!important;
+  background:linear-gradient(115deg,#f3e6ff,#ffe5f3)!important;
+}
+html body[data-theme] .app .scratchCard .affirmationText {
+  background:linear-gradient(115deg,#f3e6ff,#fff6fb 48%,#ffe5f3)!important;
+  color:#49265d!important;text-shadow:none!important;
+}
+html body[data-theme] .app .scratchCard canvas.scratchCover {
+  --foil-edge:#cea4ef!important;--foil-sheen:#f6ddff!important;
+  --foil-end:#ffacd5!important;--foil-ink:#49265d!important;
+}
+</style></head>
   <body>
     <div id="moonThemeScene" class="moonThemeScene" aria-hidden="true">
       <div id="moonThemeMoon" class="moonThemeMoon"></div>
