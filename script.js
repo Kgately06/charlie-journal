@@ -811,6 +811,14 @@ function setActiveTab(tab) {
 
 // Route the selected date to its dedicated journal.
 function openSeasonalJournal(date, replaceHistory = false) {
+  if (date.getFullYear() === 2027 && date.getMonth() === 1) {
+    if (!journalDrafts.flush()) return true;
+    const url = new URL("february.html", window.location.href);
+    url.searchParams.set("date", "2027-02-" + String(date.getDate()).padStart(2, "0"));
+    if (replaceHistory) window.location.replace(url.href);
+    else window.location.assign(url.href);
+    return true;
+  }
   if (date.getFullYear() === 2027 && date.getMonth() === 0) {
     if (!journalDrafts.flush()) return true;
     const url = new URL("january.html", window.location.href);
