@@ -2,6 +2,16 @@
 
 A browser-based daily journal with a December edition. Production is served from the `main` branch at https://charliejournal.netlify.app.
 
+## Monthly edition workflow
+
+Each seasonal edition has its own root-level page, such as `january.html`, `february.html`, and `march.html`. The original `index.html` is the entry page. Calendar navigation must route each 2027 month to its own page through `openSeasonalJournal` in `script.js`, carrying the selected date and flushing pending drafts first.
+
+For the next edition, start from the latest approved month page and preserve the December layout, mobile sizing, translucent journal panels, morning and bedtime tabs, affirmations, math, and star rewards. Update the year and month range, month-specific storage keys, date navigation, seasonal colors, six backgrounds, cursors, activities, holiday labels, and Judy's weather and bedtime outfits. Keep the St. Patrick's Day day and bedtime looks tied to March 17.
+
+Publish the page and routing change together to `main`. After the commit, verify the exact direct URL on Netlify with a fresh request. Check that its content includes a distinctive feature from the new month, and check calendar navigation from the original page and the previous month. A successful GitHub commit alone does not confirm Netlify is serving it. If the public file is stale, inspect Netlify's deploy status or build log before retrying.
+
+The repository's concise implementation checklist is in [AGENTS.md](AGENTS.md).
+
 ## Current privacy and access model
 
 The website is publicly accessible. There is no parent sign-in or invitation check yet. Journal writing and photos remain in the current browser, using localStorage and IndexedDB; they are not uploaded to the shared-calendar service. They are not encrypted by an application password and are not a backup. Anyone using the same browser profile may be able to read them.

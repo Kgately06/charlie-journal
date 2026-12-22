@@ -1,9 +1,11 @@
-# Dream Believer monthly releases
+# Dream Believer monthly edition instructions
 
-- Give every month its own lowercase page beside january.html and february.html, e.g. march.html. Preserve index.html, older months and saved entries. Check for an existing destination before writing.
-- Register the year and zero-based month in script.js openSeasonalJournal. Forward the selected date after flushing drafts. Test calendar selection, startup redirects, holiday day and night outfits and adjacent dates.
-- Start with the latest approved page. Preserve December's header, mobile spacing, button sizes, transparent panels over fixed artwork, Start, morning/night flow, affirmations, math and stars.
-- Update year, month index, day count including leap years, valid date range, holidays, activities, reward totals and month-specific preference keys. Open today in month, otherwise day one. Test manual dates and reload.
-- Replace all seasonal colors including selected controls, six portrait themes, cursors, music if present, and Judy's cold, snow, rain, mild and bedtime wardrobe. Check previous-season labels and assets.
-- Test on phone and desktop with fictional entries. Check each theme, pointer reset, first and last dates, correct-answer stars and saved data isolation.
-- For authorized releases commit to main, verify Netlify deployment and open the direct monthly URL after refresh. Check for fallback to the original homepage and send the verified monthly link. Report unverified checks separately.
+- Read README.md and inspect the latest approved monthly edition, script.js routing, and the current published URL before editing.
+- Create a separate lowercase root-level page for each month. Check existing paths first. Never replace index.html or overwrite an earlier month.
+- Copy the latest approved month page. Preserve December's header, mobile spacing, button sizes, fixed artwork behind translucent panels, Start flow, morning and bedtime flow, affirmations, math and star rewards.
+- Update every date dependency for the target year and month. This includes month indexes, year checks, number of days, selected and initial date, manual calendar changes, reward totals, activity dates, holiday labels and month-specific localStorage keys. Test first, middle and last dates, leap-year behavior when relevant, reload and adjacent-month navigation.
+- Update all seasonal colors throughout the page, including headings, button states, counters, labels and selected controls. Replace six portrait backgrounds, cursor choices and icons, Judy's weather-dependent clothing and bedtime clothing, and seasonal copy. Remove prior month's Valentine or holiday wording, graphics and labels while retaining general app rewards as stars.
+- Give the month a distinct daily activity that has 31 or the appropriate number of date-specific prompts, persists answers or progress, and does not reuse last month's activity. Tie special holiday content to its date.
+- Preserve existing user data behavior. Use fictional entries for checks.
+- Run the page's available checks and inspect desktop and phone layouts. Check all themes, cursor switching, Judy's daytime and bedtime holiday looks, activities and star behavior.
+- Publish the page and routing update to main together. Then request the exact Netlify month URL freshly, confirm expected content and the routing from adjacent pages. A GitHub commit is not proof of live deployment. Inspect deploy records or logs when available. Report anything still unverified clearly.
