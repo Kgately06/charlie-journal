@@ -2656,7 +2656,7 @@ html body[data-theme] .app textarea::placeholder{color:#745d7a!important}
 <button class="themeBtn" type="button" data-theme="north-pole-toy-shop">Snowman</button>
 <button class="themeBtn" type="button" data-theme="christines-gingerbread-house">Sakura Kitten</button>
 <button class="themeBtn" type="button" data-theme="christmas-eve-delivery">Northern Lights</button>
-<button class="themeBtn" type="button" data-theme="raspberry-window">Crescent Moon</button></div>
+</div>
         </div>
 
         <div class="cursor-picker">
@@ -4193,7 +4193,9 @@ function syncThemePicker() {
   let theme = isDecember ? "fairy-light-forest" : "rainbow";
   try {
     const stored = themeSelections.get(themeStorageKey()) || localStorage.getItem(themeStorageKey());
-    if (stored && Array.from(buttons).some((button) => !button.hidden && button.dataset.theme === stored)) {
+    if (isDecember && stored === "raspberry-window") {
+      theme = "christmas-eve-delivery"; // January artwork 15, Northern Lights
+    } else if (stored && Array.from(buttons).some((button) => !button.hidden && button.dataset.theme === stored)) {
       theme = stored;
     }
   } catch {
