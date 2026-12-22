@@ -2660,6 +2660,19 @@ html body[data-theme] .app .header #forestDate {font:inherit!important}</style><
 #journalTopControls > button.soundBtn {font-size:1.0625rem!important;height:44px!important;min-height:44px!important;padding:4px 2px!important;white-space:normal}
 @media (max-width: 720px) {#journalTopControls > button.soundBtn {font-size:.94rem!important}}
 #dailyMath #dailyMathPrompt.isWaiting {font-size:clamp(1.05rem,4vw,1.25rem)!important;line-height:1.3}
+</style><style>
+#januaryAdventure{box-sizing:border-box;width:min(100%,44rem);margin:1rem auto;padding:.75rem;border:2px solid #e1b365;border-radius:1.35rem;background:#fff8fcec;color:#49265d;text-align:center;overflow-wrap:anywhere}
+#januaryAdventure summary{cursor:pointer;font:bold 1.1rem/1.3 Georgia,serif;padding:.72rem .4rem;color:#49265d}
+#januaryAdventure>details>summary{font-size:1.4rem;background:#fff8e9;border-radius:1rem}
+#januaryAdventure h2{font-size:1.05rem;margin:.7rem 0}
+#januaryAdventure details details{border:1px solid #dcb6e6;border-radius:1rem;margin-top:.45rem;background:linear-gradient(115deg,#ffe4ef,#f2e4ff);padding:0 .65rem}
+#januaryAdventure label{display:block;text-align:left;font-weight:bold}
+#januaryAdventure textarea{display:block;width:100%;box-sizing:border-box;padding:.6rem;font:1rem system-ui;border-radius:.75rem;margin:.3rem 0 .8rem}
+#januaryAdventure button{border:1px solid;border-radius:1rem;padding:.65rem;margin:.35rem;font-weight:bold}
+#januaryAdventure p{margin:.4rem auto}
+#januaryAdventure .janPrivacy{font-size:.85rem}
+#janSky{width:100%;max-width:30rem;background:linear-gradient(#31194d,#774992);border-radius:1rem}
+#janStatus:empty{display:none}
 </style></head>
   <body>
     <div id="moonThemeScene" class="moonThemeScene" aria-hidden="true">
@@ -4331,6 +4344,7 @@ function selectDate(d) {
 }
 
 function renderSelectedDateHeader() {
+  januaryActivities.render(selectedDate);
   dailyAffirmations.render(selectedDate);
   refreshJudyOutfit();
   els.selectedDateText.textContent = formatLongDate(selectedDate);
@@ -5311,6 +5325,107 @@ window.addEventListener("resize", updateSceneReveal);
 if ("ResizeObserver" in window) {
   new ResizeObserver(updateSceneReveal).observe(document.documentElement);
 }
+
+const januaryActivities = (() => {
+  const storageKey = "cj.january2027.activities.v1";
+  const labels = ["🌙 Moon","🌠 Shooting star","💎 Crystal","🐧 Penguin"];
+  const prompts = ["Dream Big","Be Brave","Believe in Yourself","Celebrate Your Progress","Look How Far You’ve Come"];
+  let on = true, root, status, monthDate, previousDay;
+  function read() {
+    const raw = localStorage.getItem(storageKey);
+    if (!raw) return {};
+    const data = JSON.parse(raw);
+    if (!data || typeof data !== "object" || Array.isArray(data)) throw Error("Invalid activity data");
+    return data;
+  }
+  function save(mutator) {
+    try {
+      const data = read();
+      mutator(data);
+      localStorage.setItem(storageKey, JSON.stringify(data));
+      status.textContent = "Saved on this device. ✨";
+      return true;
+    } catch { status.textContent = "Could not save. Keep your words here and try again."; return false; }
+  }
+
+function mount(){
+    root = document.createElement("section");
+    root.id = "januaryAdventure"; root.hidden = false;
+    root.innerHTML = '<details open><summary>🌟 January Adventures</summary><h2>New year, new adventures, same amazing me!</h2><p id="janFocus"></p><p class="janPrivacy">Your new activities are saved only in this browser. They are not shared or backed up.</p><details><summary>🎨 My 2027 Dream Board</summary><label>Something I want to learn<textarea id="janLearn" rows="2" maxlength="500"></textarea></label><label>Somewhere I want to explore<textarea id="janExplore" rows="2" maxlength="500"></textarea></label><label>Something kind I want to do<textarea id="janKind" rows="2" maxlength="500"></textarea></label><button id="janSaveBoard" type="button">Save my dream board</button></details><details><summary>💫 Wish Jar</summary><label>My wish for this year<textarea id="janWish" rows="2" maxlength="500"></textarea></label><button id="janAddWish" type="button">Add my wish</button><ul id="janWishes"></ul></details><details><summary>🌌 Build a Constellation</summary><p id="janStarTotal"></p><svg id="janSky" role="img" aria-label="Your earned stars" viewBox="0 0 320 165"></svg><p>Every journal and math star earned in January adds a star to your sky. Keep going!</p></details><details><summary>⏳ My 2027 Time Capsule</summary><div id="janCapsuleForm"><label>My favorite thing right now<textarea id="janFavorite" rows="2" maxlength="500"></textarea></label><label>Something I’m proud of<textarea id="janProud" rows="2" maxlength="500"></textarea></label><label>A message to future me<textarea id="janFuture" rows="2" maxlength="500"></textarea></label><button id="janSeal" type="button">Seal my time capsule</button></div><p id="janCapsuleMessage"></p><div id="janCapsuleReveal"></div></details><p id="janStatus" role="status" aria-live="polite"></p></details>';
+    document.querySelector("main.book").before(root);
+    root.addEventListener("toggle",refreshSky,true);
+    status = root.querySelector("#janStatus");
+    const el = id => root.querySelector("#"+id);
+    const val = id => el(id).value.trim();
+    el("janSaveBoard").addEventListener("click",()=>save(d=>{d.board={learn:val("janLearn"),explore:val("janExplore"),kind:val("janKind")};}));
+    el("janAddWish").addEventListener("click",()=>{
+      const wish=val("janWish"); if(!wish){status.textContent="Write a wish first.";return;}
+      if(save(d=>{d.wishes=Array.isArray(d.wishes)?d.wishes:[];if(d.wishes.length>=100)throw Error("Wish jar full");d.wishes.push(wish);})) {el("janWish").value="";loadWishes();}
+    });
+    el("janSeal").addEventListener("click",()=>{
+      const values={favorite:val("janFavorite"),proud:val("janProud"),future:val("janFuture")};
+      if(!Object.values(values).some(Boolean)){status.textContent="Write something for future you first.";return;}
+      if(!window.confirm("Seal your capsule until December 31, 2027?"))return;
+      if(save(d=>{if(d.capsule)throw Error("Already sealed");d.capsule=values;})) loadCapsule();
+    });
+    document.addEventListener("click",e=>{if(on&&e.target.closest?.("#dailyMathChoices button"))queueMicrotask(refreshSky);});
+    window.addEventListener("storage",e=>{if(on&&(!e.key||e.key==="cj.math.v1"||e.key==="cj.entries.v1"))refreshSky();});
+    document.addEventListener("visibilitychange",()=>{if(on&&!document.hidden){refreshSky();loadCapsule();}});
+  }
+  function loadWishes() {
+    const list=root.querySelector("#janWishes");
+    try{
+      const wishes=read().wishes;
+      list.replaceChildren(...(Array.isArray(wishes)?wishes:[]).map((wish,i)=>{
+        const li=document.createElement("li"); const span=document.createElement("span");span.textContent=String(wish);
+        const b=document.createElement("button");b.type="button";b.textContent="Remove";b.setAttribute("aria-label","Remove wish "+(i+1));
+        b.addEventListener("click",()=>{if(window.confirm("Remove this wish?")&&save(d=>{d.wishes.splice(i,1);}))loadWishes();});
+        li.append(span,b);return li;
+      }));
+    }catch{status.textContent="Your wishes could not be loaded.";}
+  }
+  function loadCapsule(){
+    const form=root.querySelector("#janCapsuleForm"),msg=root.querySelector("#janCapsuleMessage"),reveal=root.querySelector("#janCapsuleReveal");
+    try{
+      const capsule=read().capsule, now=new Date(),unlocked=now>=new Date(2027,11,31);
+      form.hidden=!!capsule;reveal.replaceChildren();
+      msg.textContent=capsule?(unlocked?"Your time capsule is ready!":"Your time capsule is sealed until December 31, 2027. Keep using this same browser."):"Write to your future self, then seal your capsule.";
+      if(capsule&&unlocked)for(const [label,key] of [["My favorite thing","favorite"],["Something I was proud of","proud"],["My message","future"]]){
+        const p=document.createElement("p"),b=document.createElement("strong");b.textContent=label+": ";p.append(b,document.createTextNode(String(capsule[key]||"")));reveal.append(p);
+      }
+      if(capsule)form.querySelectorAll("textarea").forEach(t=>{t.value="";});
+    }catch{msg.textContent="Your capsule could not be loaded.";}
+  }
+  function refreshSky(){
+    if(!on||!root)return;
+    const svg=root.querySelector("#janSky"),label=root.querySelector("#janStarTotal"),ns="http://www.w3.org/2000/svg";
+    let count=0;
+    try {
+      const j=JSON.parse(localStorage.getItem("cj.entries.v1")||"{}"), m=JSON.parse(localStorage.getItem("cj.math.v1")||"{}");
+      for(let i=1;i<=31;i++){const k="2027-01-"+String(i).padStart(2,"0");count+=(j[k]?.starAwarded?1:0)+(Number.isInteger(m[k])&&m[k]>=0&&m[k]<=5?m[k]:0);}
+    }catch{label.textContent="Your stars could not be loaded.";return;}
+    label.textContent=count+" January stars earned";
+    svg.replaceChildren(); const points=[];
+    for(let i=0;i<count;i++)points.push([12+((i*73)%296),12+((i*47)%141)]);
+    const make=(tag,attrs)=>{const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));svg.append(e);return e;};
+    for(let i=1;i<points.length;i++)if(i%7!==0&&Math.hypot(points[i][0]-points[i-1][0],points[i][1]-points[i-1][1])<115)make("line",{x1:points[i-1][0],y1:points[i-1][1],x2:points[i][0],y2:points[i][1],stroke:"#c2c7fd","stroke-opacity":.5});
+    for(const [x,y] of points)make("path",{d:"M"+x+" "+(y-4)+" l1.3 2.7 3 .3-2.2 2 .6 3-2.7-1.5-2.7 1.5.6-3-2.2-2 3-.3z",fill:"#ffe39b"});
+    svg.setAttribute("aria-label",count+" stars in your January constellation");
+  }
+  function render(date){
+    if(!on||!root)return;
+    monthDate=date;
+    root.querySelector("#janFocus").textContent="This week: "+prompts[Math.min(4,Math.floor((date.getDate()-1)/7))];
+    if(previousDay===undefined){
+      try{const b=read().board||{};for(const [id,key] of [["janLearn","learn"],["janExplore","explore"],["janKind","kind"]])root.querySelector("#"+id).value=b[key]||"";}catch{status.textContent="Your dream board could not be loaded.";}
+      loadWishes();loadCapsule();
+    }
+    previousDay=date.getDate();refreshSky();
+  }
+
+mount();
+return { render };
+})();
 
 init();
 
