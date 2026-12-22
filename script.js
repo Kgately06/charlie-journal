@@ -809,8 +809,18 @@ function setActiveTab(tab) {
   requestAnimationFrame(syncFlipMinHeight);
 }
 
-// The December edition has its own artwork and reads the same saved entries.
-function openDecemberJournal(date, replaceHistory = false) {
+// Route the selected date to its dedicated journal.
+function openSeasonalJournal(date, replaceHistory = false) {
+  if (date.getFullYear() === 2027 && date.getMonth() === 0) {
+    if (!journalDrafts.flush()) return true;
+    const url = new URL("january.html", window.location.href);
+    if (!replaceHistory || url.searchParams.has("date")) {
+      url.searchParams.set("date", "2027-01-" + String(date.getDate()).padStart(2, "0"));
+    }
+    if (replaceHistory) window.location.replace(url.href);
+    else window.location.assign(url.href);
+    return true;
+  }
   if (date.getMonth() !== 11) return false;
   if (!journalDrafts.flush()) return true;
   journalNavigation.openEdition("december.html", "holiday", date, replaceHistory);
@@ -819,7 +829,7 @@ function openDecemberJournal(date, replaceHistory = false) {
 
 function selectDate(d) {
   if (!journalDrafts.flush()) return false;
-  if (openDecemberJournal(d)) return true;
+  if (openSeasonalJournal(d)) return true;
   selectedDate = new Date(d.getFullYear(), d.getMonth(), d.getDate());
   viewYear = selectedDate.getFullYear();
   viewMonthIndex = selectedDate.getMonth();
@@ -1694,7 +1704,7 @@ function wireEvents() {
 async function init() {
   const photoMigrationFailed = await journalPhotoStorage.migrate(STORAGE_KEY);
   const today = journalNavigation.initialDate("date");
-  if (openDecemberJournal(today, true)) return;
+  if (openSeasonalJournal(today, true)) return;
   viewYear = today.getFullYear();
   viewMonthIndex = today.getMonth();
   selectedDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
