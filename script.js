@@ -811,6 +811,11 @@ function setActiveTab(tab) {
 
 // The December edition has its own artwork and reads the same saved entries.
 function openDecemberJournal(date, replaceHistory = false) {
+  if (date.getFullYear() === 2027 && date.getMonth() === 0) {
+    if (!journalDrafts.flush()) return true;
+    journalNavigation.openEdition("january.html", "holiday", date, replaceHistory);
+    return true;
+  }
   if (date.getMonth() !== 11) return false;
   if (!journalDrafts.flush()) return true;
   journalNavigation.openEdition("december.html", "holiday", date, replaceHistory);
