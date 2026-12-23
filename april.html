@@ -2682,7 +2682,7 @@ html body[data-theme] .app :is(.forestDate,.sectionTitle,.forestTitle,.calendarT
 }
 html body[data-theme] .app :is(.forestLinks a,.forestStars,.calendarCard,.pageCard,.field,button,.weatherCard,#aprilAdventure,.moonPhaseWidget):not(#unused){border-color:#c17abe!important}
 html body[data-theme] .app :is(button.isActive,button[aria-pressed=true],#calendarGrid .dayBtn.isSelected):not(:disabled){box-shadow:inset 0 0 0 2px #862368!important}
-</style><style>#weatherCard img.weatherJudy.bunnySlippers {filter:none}</style><style id="april-affirmation-colors">
+</style><style id="april-affirmation-colors">
 html body[data-theme] .app .scratchCard {
   border-color:#c17abe!important;
   background:linear-gradient(115deg,#ffd8eb,#f1dcff)!important;
@@ -4141,8 +4141,9 @@ function getWhatToWear(tempF, weatherCode) {
   if (isSnow) return "Warm coat, hat, mittens, and boots. Layer up!";
   if (isFog) return "A light jacket is good — it can feel chilly in the fog.";
   if (tempF >= 80) return "Shorts and a T-shirt! Maybe a hat and sunscreen.";
-  if (tempF >= 71) return "T-shirt and comfy pants or shorts.";
-  if (tempF >= 65) return "T-shirt and comfy pants or shorts. Maybe a light layer for morning.";
+  if (tempF >= 71) return "A T-shirt and shorts would be comfy today.";
+  if (tempF >= 65) return "Try a tee and shorts. Bring a light layer for the morning.";
+  if (tempF >= 60) return "Try a spring dress or a tee with a light layer.";
   if (tempF >= 50) return "Sweater or light jacket weather.\nLayers are your friend!";
   if (tempF >= 32) return "Warm coat, hat, and maybe gloves. Bundle up!";
   return "Super cold! Big coat, hat, scarf, and mittens. Stay cozy!";
@@ -4169,48 +4170,56 @@ function showWeatherCard(show) {
   els.weatherBtn.setAttribute("aria-expanded", show ? "true" : "false");
 }
 
-const judyOutfits = [
-  {
-    "src": "assets/april-2027/look-0.webp",
-    "alt": "Judy in a yellow raincoat with a duck purse"
+const judyOutfits = {
+  "daisy-denim": {
+    "src": "assets/april-2027/wardrobe/daisy-denim.webp",
+    "alt": "Judy in denim shorts with a daisy tee, yellow sneakers and a gingham bow"
   },
-  {
-    "src": "assets/april-2027/look-1.webp",
-    "alt": "Judy in a pink raincoat with a frog purse"
+  "butterfly-shorts": {
+    "src": "assets/april-2027/wardrobe/butterfly-shorts.webp",
+    "alt": "Judy in pink shorts with a butterfly tee, matching clip and crossbody bag"
   },
-  {
-    "src": "assets/april-2027/look-2.webp",
-    "alt": "Judy in a lilac cardigan and skirt with a quilted handbag"
+  "mint-jacket": {
+    "src": "assets/april-2027/wardrobe/mint-jacket.webp",
+    "alt": "Judy in a mint daisy jacket with a pink skirt and yellow boots"
   },
-  {
-    "src": "assets/april-2027/look-3.webp",
-    "alt": "Judy in a floral dress holding a pink squishy"
+  "bunny-pjs": {
+    "src": "assets/april-2027/wardrobe/bunny-pjs.webp",
+    "alt": "Judy in pink gingham short-sleeved pajamas with shorts, bunny slippers and a bunny plush"
   },
-  {
-    "src": "assets/april-2027/look-4.webp",
-    "alt": "Judy in fluffy pink bunny pajamas and bunny slippers, one ear up, cuddling a rabbit dressed as Judy with both paws"
+  "cloud-pjs": {
+    "src": "assets/april-2027/wardrobe/cloud-pjs.webp",
+    "alt": "Judy in rainbow short-sleeved pajamas with shorts, cloud slippers and a rainbow pillow"
   },
-  {
-    "src": "assets/april-2027/look-5.webp",
-    "alt": "Judy in a mint coat and scarf with a star handbag"
+  "strawberry-pjs": {
+    "src": "assets/april-2027/wardrobe/strawberry-pjs.webp",
+    "alt": "Judy in strawberry short-sleeved pajamas with shorts, strawberry slippers and a matching plush"
   },
-  {
-    "src": "assets/april-2027/look-6.webp",
-    "alt": "Judy in strawberry pajamas and a strawberry plush"
+  "tulip-slicker": {
+    "src": "assets/april-2027/wardrobe/tulip-slicker.webp",
+    "alt": "Judy in a lilac tulip raincoat with pink boots and a tulip handbag"
   },
-  {
-    "src": "assets/april-2027/look-7.webp",
-    "alt": "Judy in a rose crown with a bouquet"
+  "daisy-slicker": {
+    "src": "assets/april-2027/wardrobe/daisy-slicker.webp",
+    "alt": "Judy in a blue daisy raincoat with a rain hat, yellow boots and a daisy purse"
   },
-  {
-    "src": "assets/april-2027/look-8.webp",
-    "alt": "Judy in rainbow pajamas"
+  "peach-cape": {
+    "src": "assets/april-2027/wardrobe/peach-cape.webp",
+    "alt": "Judy in a peach rain cape with aqua boots and a pearly cloud purse"
   },
-  {
-    "src": "assets/april-2027/look-9.webp",
-    "alt": "Judy in a mint raincoat"
+  "cherry-blossom": {
+    "src": "assets/april-2027/wardrobe/cherry-blossom.webp",
+    "alt": "Judy in a pink spring dress with a cherry blossom headband and a flower basket"
+  },
+  "lemon-dress": {
+    "src": "assets/april-2027/wardrobe/lemon-dress.webp",
+    "alt": "Judy in a mint lemon sundress with a yellow bow and a lemon handbag"
+  },
+  "periwinkle-jacket": {
+    "src": "assets/april-2027/wardrobe/periwinkle-jacket.webp",
+    "alt": "Judy in a periwinkle jacket with a gingham skirt, satin bow and quilted bag"
   }
-];
+};
 function isRain(code) {
   return (code >= 51 && code <= 67) || (code >= 80 && code <= 82) || (code >= 95 && code <= 99);
 }
@@ -4223,16 +4232,30 @@ function chooseJudyOutfit(current, tempF, laterRain, hourly) {
     time > now && time.slice(0,10) === now.slice(0,10) && isJudySnow(hourly.weather_code?.[i]));
   if (isJudySnow(current.weather_code) || snowLater) return "snow";
   if (isRain(current.weather_code) || laterRain) return "rain";
-  return tempF == null || tempF < 50 ? "cold" : "mild";
+  if (tempF == null || tempF < 60 || [45,48].includes(current.weather_code)) return "cold";
+  return tempF >= 65 ? "warm" : "mild";
 }
 let morningOutfit = "cold";
 const springLooks = {
-  cold:[2,5,2], snow:[5], bedtime:[4,8,6], rain:[0,1,9], mild:[3,7]
+  cold: ["periwinkle-jacket", "mint-jacket"],
+  snow: ["periwinkle-jacket"],
+  rain: ["tulip-slicker", "daisy-slicker", "peach-cape"],
+  mild: ["cherry-blossom", "lemon-dress"],
+  warm: ["butterfly-shorts", "daisy-denim"],
+  bedtime: ["cloud-pjs", "bunny-pjs", "strawberry-pjs"]
 };
 function seasonalJudyOutfit(weather, date = new Date(), night = false) {
-  if (date.getMonth() === 3 && date.getDate() === 22) return night ? 8 : (weather === 'rain' ? 9 : 7);
-  const looks = springLooks[night ? "bedtime" : weather] || springLooks.cold;
-  return looks[(date.getDate()-1) % looks.length];
+  const group = night ? "bedtime" : weather;
+  // Earth Day keeps a floral or garden detail suited to the forecast.
+  if (date.getMonth() === 3 && date.getDate() === 22) {
+    const earthDay = {
+      warm: "daisy-denim", mild: "lemon-dress", cold: "mint-jacket",
+      snow: "periwinkle-jacket", rain: "daisy-slicker", bedtime: "cloud-pjs"
+    };
+    return earthDay[group] || earthDay.cold;
+  }
+  const looks = springLooks[group] || springLooks.cold;
+  return looks[(date.getDate() - 1) % looks.length];
 }
 
 function refreshJudyOutfit() {
@@ -4254,7 +4277,6 @@ function refreshJudyOutfit() {
   }
   const outfit = judyOutfits[key];
   if (image.getAttribute("src") !== outfit.src) image.src = outfit.src;
-  image.classList.toggle("bunnySlippers",key===4);
   image.alt = outfit.alt;
 }
 
