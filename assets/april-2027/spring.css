@@ -1,0 +1,52 @@
+/* Spring palette, shared edition geometry and April-only garden. */
+html:root body[data-theme]::before {
+  position:fixed!important; inset:0!important; width:100%!important; height:100%!important;
+  content:""!important; background: #f6e0f8 var(--journal-scene) center var(--story-progress,0%)/cover no-repeat!important;
+  transform:none!important; filter:none!important; pointer-events:none!important; opacity:1!important;
+}
+html:root body[data-theme] .app .header .holidayMasthead {aspect-ratio:2.08}
+html:root body[data-theme] .app :is(.themeButtons button,.cursorButtons button,#journalTopControls button,.forestLinks a,.forestStars):not(#unused):not([aria-pressed=true]):not(.isActive) {
+  background:linear-gradient(150deg,#fff6fbef,#ffd7eafb)!important;
+  color:#501743!important; border-color:#c970b0!important;
+}
+html:root body[data-theme] .app :is(.themeButtons button,.cursorButtons button,#journalTopControls button):is([aria-pressed=true],.isActive) {
+  background:linear-gradient(135deg,#b32373,#71286e)!important;color:white!important;
+}
+html:root body[data-theme] .app :is(#calendarGrid button.dayBtn.isSelected,#dailyPages .tab.isActive) {
+  background:linear-gradient(135deg,#b32373,#71286e)!important;color:white!important;
+}
+html:root body[data-theme] .app #calendarGrid .dayBtn:not(.isSelected):not(:disabled) {color:#501743!important;background:#fff9ffea!important}
+html:root body[data-theme] .app #calendarGrid .dayBtn:disabled {background:#ebd8f580!important}
+html:root body[data-theme] .app #aprilAdventure {background:linear-gradient(145deg,#fffbf8f2,#fff0faf2)!important;padding:clamp(9px,2.1vw,18px);border-radius:24px;box-shadow:0 6px 25px #60185422}
+#aprilAdventure summary {list-style:none;display:flex;align-items:center;gap:6px;justify-content:space-between}
+#aprilAdventure summary::-webkit-details-marker{display:none}
+#aprilAdventure summary::after{content:"+";font:700 1.4rem/1 system-ui}
+#aprilAdventure details[open]>summary::after{content:"−"}
+#aprilAdventure>details>summary::before{content:"";width:1.18em;height:1.18em;background:url(daisy.svg) center/contain no-repeat}
+#aprilAdventure>details>summary{font-size:clamp(1.08rem,5.5vw,1.65rem);padding-inline:.55em}
+#aprilAdventure .janPrivacy{color:#654665;line-height:1.4;margin:10px auto}
+#garden {max-width:31rem;margin:14px auto 0;text-align:center}
+#garden [hidden]{display:none!important}
+#garden .gardenLine{display:flex;align-items:center;justify-content:space-between;color:#72235c;font:700 .92rem/1.4 system-ui}
+#gardenCount{background:#d8f8ed;color:#24544c;font-size:.85rem;border:1px solid #83cec2;border-radius:20px;padding:4px 10px}
+#garden #gardenPrompt{font:700 clamp(1.08rem,4.7vw,1.28rem)/1.32 Georgia,serif;color:#4f1d51;margin:.6rem auto;text-wrap:balance}
+#garden #gardenMessage{font:600 .91rem/1.4 system-ui;color:#69436c;min-height:1.4em;margin:.55rem auto}
+html:root body[data-theme] .app #aprilAdventure #garden #gardenDone {font-size:1.05rem;min-width:9rem;background:linear-gradient(#c22475,#972063)!important;color:white!important;padding:.68rem 1.15rem;border-radius:30px}
+#gardenChoices{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#aprilAdventure #gardenChoices button{display:grid;justify-items:center;gap:3px;margin:0;padding:6px 1px;font:700 .84rem system-ui}
+#gardenPlots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;border:2px solid #8dcbb9;border-radius:22px;background:radial-gradient(ellipse 46% 10% at 93% 19%,#bce98d 98%,transparent 100%),radial-gradient(ellipse 60% 14% at 23% 20%,#92d6a8 98%,transparent 100%),linear-gradient(#a6eaff,#e0f7ff 18%,#c7eea4 18%,#82d6ae);padding:14% 2% 3%;position:relative;overflow:hidden}
+#gardenPlots:before{content:"";position:absolute;top:3.2%;right:13%;width:7%;aspect-ratio:1;border-radius:50%;background:#ffde65;box-shadow:0 0 0 5px #fff4af99,0 0 24px 4px #fffde6}
+#gardenPlots:after{content:"";position:absolute;top:6%;left:13%;width:10%;height:3.5%;border-radius:20px;background:#fff;box-shadow:9px -4px 0 0 #fff,18px 0 0 #fff,87px 3px 0 -1px #ffffffc9}
+html:root body[data-theme] .app #aprilAdventure #gardenPlots button {
+  min-width:0;min-height:0;width:100%;aspect-ratio:1;margin:0;padding:1px;display:grid;place-items:center;
+  background:#faffef9c!important;border:1.5px dashed #4b987b!important;color:#42735c!important;
+  border-radius:50%;opacity:1;box-shadow:none!important;font:500 1.23rem/1 system-ui;
+}
+html:root body[data-theme] .app #aprilAdventure #gardenPlots button:disabled {cursor:default;background:#ffffff2b!important;border-color:#417e6050!important;color:#18594277!important}
+html:root body[data-theme] .app #aprilAdventure #gardenPlots button:has(img){background:transparent!important;border-color:transparent!important}
+html:root body[data-theme] .app #aprilAdventure #gardenPlots button.myPick {box-shadow:0 0 0 2px white inset!important;background:#fff8cc88!important}
+#gardenPlots img{width:94%;height:auto;filter:drop-shadow(0 2px 1px #3d735544)}
+#garden button:focus-visible{outline:3px solid #71369f;outline-offset:1px}
+#aprilAdventure #gardenMove{margin-top:12px}
+#craftOfWeekImage{object-fit:contain;padding:10%;box-sizing:border-box;background:linear-gradient(145deg,#ffe1ee,#fcfaf3)}
+@media(max-width:390px){html:root body[data-theme] .app .themeButtons button{font-size:.86rem!important;white-space:normal;line-height:1.1}}
